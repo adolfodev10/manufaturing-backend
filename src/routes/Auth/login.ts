@@ -29,12 +29,15 @@ export const Login = async (app: FastifyInstance) => {
         });
 
         if (!user) {
+          console.log(user);
           return reply.status(401).send({ error: 'Credenciais inválidas' });
         }
 
         const isValid = await comparePassword(password, user.senha);
-
+        console.log(password, user.senha)
+        
         if (!isValid) {
+          console.log(isValid)
           return reply.status(401).send({ error: 'Credenciais inválidas' });
         }
 

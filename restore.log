@@ -1,0 +1,2504 @@
+pg_restore: connecting to database for restore
+pg_restore: creating SCHEMA "auth"
+pg_restore: while PROCESSING TOC:
+pg_restore: from TOC entry 35; 2615 16498 SCHEMA auth supabase_admin
+pg_restore: error: could not execute query: ERROR:  schema "auth" already exists
+Command was: CREATE SCHEMA auth;
+
+
+pg_restore: creating SCHEMA "extensions"
+pg_restore: creating SCHEMA "graphql"
+pg_restore: creating SCHEMA "graphql_public"
+pg_restore: creating SCHEMA "pgbouncer"
+pg_restore: creating SCHEMA "public"
+pg_restore: creating COMMENT "SCHEMA public"
+pg_restore: creating SCHEMA "realtime"
+pg_restore: creating SCHEMA "storage"
+pg_restore: creating SCHEMA "vault"
+pg_restore: creating EXTENSION "pg_stat_statements"
+pg_restore: creating COMMENT "EXTENSION pg_stat_statements"
+pg_restore: creating EXTENSION "pgcrypto"
+pg_restore: creating COMMENT "EXTENSION pgcrypto"
+pg_restore: creating EXTENSION "supabase_vault"
+pg_restore: from TOC entry 5; 3079 16608 EXTENSION supabase_vault (no owner)
+pg_restore: error: could not execute query: ERROR:  extension "supabase_vault" is not in the allowed extensions list
+HINT:  Only extensions in the allowed list can be installed. See neon.allowed_extensions for the list of allowed extensions.
+Command was: CREATE EXTENSION IF NOT EXISTS supabase_vault WITH SCHEMA vault;
+
+
+pg_restore: creating COMMENT "EXTENSION supabase_vault"
+pg_restore: from TOC entry 4832; 0 0 COMMENT EXTENSION supabase_vault 
+pg_restore: error: could not execute query: ERROR:  extension "supabase_vault" does not exist
+Command was: COMMENT ON EXTENSION supabase_vault IS 'Supabase Vault Extension';
+
+
+pg_restore: creating EXTENSION "uuid-ossp"
+pg_restore: creating COMMENT "EXTENSION "uuid-ossp""
+pg_restore: creating TYPE "auth.aal_level"
+pg_restore: from TOC entry 1207; 1247 16744 TYPE aal_level supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.aal_level AS ENUM (
+    'aal1',
+    'aal2',
+    'aal3'
+);
+
+
+pg_restore: creating TYPE "auth.code_challenge_method"
+pg_restore: from TOC entry 1231; 1247 16885 TYPE code_challenge_method supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.code_challenge_method AS ENUM (
+    's256',
+    'plain'
+);
+
+
+pg_restore: creating TYPE "auth.factor_status"
+pg_restore: from TOC entry 1204; 1247 16738 TYPE factor_status supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.factor_status AS ENUM (
+    'unverified',
+    'verified'
+);
+
+
+pg_restore: creating TYPE "auth.factor_type"
+pg_restore: from TOC entry 1201; 1247 16733 TYPE factor_type supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.factor_type AS ENUM (
+    'totp',
+    'webauthn',
+    'phone',
+    'recovery_code'
+);
+
+
+pg_restore: creating TYPE "auth.oauth_authorization_status"
+pg_restore: from TOC entry 1249; 1247 16988 TYPE oauth_authorization_status supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.oauth_authorization_status AS ENUM (
+    'pending',
+    'approved',
+    'denied',
+    'expired'
+);
+
+
+pg_restore: creating TYPE "auth.oauth_client_type"
+pg_restore: from TOC entry 1261; 1247 17061 TYPE oauth_client_type supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.oauth_client_type AS ENUM (
+    'public',
+    'confidential'
+);
+
+
+pg_restore: creating TYPE "auth.oauth_registration_type"
+pg_restore: from TOC entry 1243; 1247 16966 TYPE oauth_registration_type supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.oauth_registration_type AS ENUM (
+    'dynamic',
+    'manual'
+);
+
+
+pg_restore: creating TYPE "auth.oauth_response_type"
+pg_restore: from TOC entry 1252; 1247 16998 TYPE oauth_response_type supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.oauth_response_type AS ENUM (
+    'code'
+);
+
+
+pg_restore: creating TYPE "auth.one_time_token_type"
+pg_restore: from TOC entry 1237; 1247 16927 TYPE one_time_token_type supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE TYPE auth.one_time_token_type AS ENUM (
+    'confirmation_token',
+    'reauthentication_token',
+    'recovery_token',
+    'email_change_token_new',
+    'email_change_token_current',
+    'phone_change_token'
+);
+
+
+pg_restore: creating TYPE "public.CaixaStatus"
+pg_restore: creating TYPE "public.Role"
+pg_restore: creating TYPE "public.UserStatus"
+pg_restore: creating TYPE "public.dividas_approval"
+pg_restore: creating TYPE "public.estoque_estado"
+pg_restore: creating TYPE "public.products_estado"
+pg_restore: creating TYPE "public.products_methodPayment"
+pg_restore: creating TYPE "public.status_inventario"
+pg_restore: creating TYPE "public.tipo_movimento"
+pg_restore: creating TYPE "public.venda_estado"
+pg_restore: creating TYPE "public.venda_methodPayment"
+pg_restore: creating TYPE "realtime.action"
+pg_restore: creating TYPE "realtime.equality_op"
+pg_restore: creating TYPE "realtime.user_defined_filter"
+pg_restore: creating TYPE "realtime.wal_column"
+pg_restore: creating TYPE "realtime.wal_rls"
+pg_restore: creating TYPE "storage.buckettype"
+pg_restore: creating FUNCTION "auth.email()"
+pg_restore: from TOC entry 498; 1255 16544 FUNCTION email() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE FUNCTION auth.email() RETURNS text
+    LANGUAGE sql STABLE
+    AS $$
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.email', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email')
+  )::text
+$$;
+
+
+pg_restore: creating COMMENT "auth.FUNCTION email()"
+pg_restore: from TOC entry 4834; 0 0 COMMENT FUNCTION email() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  function auth.email() does not exist
+Command was: COMMENT ON FUNCTION auth.email() IS 'Deprecated. Use auth.jwt() -> ''email'' instead.';
+
+
+pg_restore: creating FUNCTION "auth.jwt()"
+pg_restore: from TOC entry 511; 1255 16715 FUNCTION jwt() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE FUNCTION auth.jwt() RETURNS jsonb
+    LANGUAGE sql STABLE
+    AS $$
+  select 
+    coalesce(
+        nullif(current_setting('request.jwt.claim', true), ''),
+        nullif(current_setting('request.jwt.claims', true), '')
+    )::jsonb
+$$;
+
+
+pg_restore: creating FUNCTION "auth.role()"
+pg_restore: from TOC entry 497; 1255 16543 FUNCTION role() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE FUNCTION auth.role() RETURNS text
+    LANGUAGE sql STABLE
+    AS $$
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.role', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')
+  )::text
+$$;
+
+
+pg_restore: creating COMMENT "auth.FUNCTION role()"
+pg_restore: from TOC entry 4837; 0 0 COMMENT FUNCTION role() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  function auth.role() does not exist
+Command was: COMMENT ON FUNCTION auth.role() IS 'Deprecated. Use auth.jwt() -> ''role'' instead.';
+
+
+pg_restore: creating FUNCTION "auth.uid()"
+pg_restore: from TOC entry 496; 1255 16542 FUNCTION uid() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE FUNCTION auth.uid() RETURNS uuid
+    LANGUAGE sql STABLE
+    AS $$
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.sub', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+  )::uuid
+$$;
+
+
+pg_restore: creating COMMENT "auth.FUNCTION uid()"
+pg_restore: from TOC entry 4839; 0 0 COMMENT FUNCTION uid() supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  must be owner of function auth.uid
+Command was: COMMENT ON FUNCTION auth.uid() IS 'Deprecated. Use auth.jwt() -> ''sub'' instead.';
+
+
+pg_restore: creating FUNCTION "extensions.grant_pg_cron_access()"
+pg_restore: creating COMMENT "extensions.FUNCTION grant_pg_cron_access()"
+pg_restore: creating FUNCTION "extensions.grant_pg_graphql_access()"
+pg_restore: creating COMMENT "extensions.FUNCTION grant_pg_graphql_access()"
+pg_restore: creating FUNCTION "extensions.grant_pg_net_access()"
+pg_restore: creating COMMENT "extensions.FUNCTION grant_pg_net_access()"
+pg_restore: creating FUNCTION "extensions.pgrst_ddl_watch()"
+pg_restore: creating FUNCTION "extensions.pgrst_drop_watch()"
+pg_restore: creating FUNCTION "extensions.set_graphql_placeholder()"
+pg_restore: creating COMMENT "extensions.FUNCTION set_graphql_placeholder()"
+pg_restore: creating FUNCTION "graphql_public.graphql(text, text, jsonb, jsonb)"
+pg_restore: creating FUNCTION "pgbouncer.get_auth(text)"
+pg_restore: creating FUNCTION "realtime.apply_rls(jsonb, integer)"
+pg_restore: creating FUNCTION "realtime.authorize(text, text, text, text, text, text[], text[])"
+pg_restore: creating FUNCTION "realtime.broadcast_changes(text, text, text, text, text, record, record, text)"
+pg_restore: creating FUNCTION "realtime.build_prepared_statement_sql(text, regclass, realtime.wal_column[])"
+pg_restore: creating FUNCTION "realtime.cast(text, regtype)"
+pg_restore: creating FUNCTION "realtime.check_equality_op(realtime.equality_op, regtype, text, text)"
+pg_restore: creating FUNCTION "realtime.check_equality_op(realtime.equality_op, regtype, text, text, boolean)"
+pg_restore: creating FUNCTION "realtime.filters_hash(realtime.user_defined_filter[])"
+pg_restore: creating FUNCTION "realtime.is_visible_through_filters(realtime.wal_column[], realtime.user_defined_filter[])"
+pg_restore: creating FUNCTION "realtime.list_changes(name, name, integer, integer)"
+pg_restore: from TOC entry 519; 1255 17233 FUNCTION list_changes(name, name, integer, integer) supabase_realtime_admin
+pg_restore: error: could not execute query: ERROR:  permission denied to set parameter "log_min_messages"
+Command was: CREATE FUNCTION realtime.list_changes(publication name, slot_name name, max_changes integer, max_record_bytes integer) RETURNS TABLE(wal jsonb, is_rls_enabled boolean, subscription_ids uuid[], errors text[], slot_changes_count bigint)
+    LANGUAGE sql
+    SET log_min_messages TO 'fatal'
+    AS $$
+  WITH pub AS (
+    SELECT
+      concat_ws(
+        ',',
+        CASE WHEN bool_or(pubinsert) THEN 'insert' ELSE NULL END,
+        CASE WHEN bool_or(pubupdate) THEN 'update' ELSE NULL END,
+        CASE WHEN bool_or(pubdelete) THEN 'delete' ELSE NULL END
+      ) AS w2j_actions,
+      coalesce(
+        string_agg(
+          realtime.quote_wal2json(format('%I.%I', schemaname, tablename)::regclass),
+          ','
+        ) filter (WHERE ppt.tablename IS NOT NULL),
+        ''
+      ) AS w2j_add_tables
+    FROM pg_publication pp
+    LEFT JOIN pg_publication_tables ppt ON pp.pubname = ppt.pubname
+    WHERE pp.pubname = publication
+    GROUP BY pp.pubname
+    LIMIT 1
+  ),
+  -- MATERIALIZED ensures pg_logical_slot_get_changes is called exactly once
+  w2j AS MATERIALIZED (
+    SELECT x.*, pub.w2j_add_tables
+    FROM pub,
+         pg_logical_slot_get_changes(
+           slot_name, null, max_changes,
+           'include-pk', 'true',
+           'include-transaction', 'false',
+           'include-timestamp', 'true',
+           'include-type-oids', 'true',
+           'format-version', '2',
+           'actions', pub.w2j_actions,
+           'add-tables', pub.w2j_add_tables
+         ) x
+  ),
+  slot_count AS (
+    SELECT count(*)::bigint AS cnt
+    FROM w2j
+    WHERE w2j.w2j_add_tables <> ''
+  ),
+  rls_filtered AS (
+    SELECT xyz.wal, xyz.is_rls_enabled, xyz.subscription_ids, xyz.errors
+    FROM w2j,
+         realtime.apply_rls(
+           wal := w2j.data::jsonb,
+           max_record_bytes := max_record_bytes
+         ) xyz(wal, is_rls_enabled, subscription_ids, errors)
+    WHERE w2j.w2j_add_tables <> ''
+      AND xyz.subscription_ids[1] IS NOT NULL
+  )
+  SELECT rf.wal, rf.is_rls_enabled, rf.subscription_ids, rf.errors, sc.cnt
+  FROM rls_filtered rf, slot_count sc
+
+  UNION ALL
+
+  SELECT null, null, null, null, sc.cnt
+  FROM slot_count sc
+  WHERE NOT EXISTS (SELECT 1 FROM rls_filtered)
+$$;
+
+
+pg_restore: creating FUNCTION "realtime.list_changes_sync(name, name, integer, integer)"
+pg_restore: from TOC entry 547; 1255 33071 FUNCTION list_changes_sync(name, name, integer, integer) supabase_realtime_admin
+pg_restore: error: could not execute query: ERROR:  permission denied to set parameter "log_min_messages"
+Command was: CREATE FUNCTION realtime.list_changes_sync(publication name, slot_name name, max_changes integer, max_record_bytes integer) RETURNS TABLE(wal jsonb, is_rls_enabled boolean, subscription_ids uuid[], errors text[], slot_changes_count bigint)
+    LANGUAGE sql
+    SET log_min_messages TO 'fatal'
+    AS $$
+  WITH pub AS (
+    SELECT
+      concat_ws(
+        ',',
+        CASE WHEN bool_or(pubinsert) THEN 'insert' ELSE NULL END,
+        CASE WHEN bool_or(pubupdate) THEN 'update' ELSE NULL END,
+        CASE WHEN bool_or(pubdelete) THEN 'delete' ELSE NULL END
+      ) AS w2j_actions,
+      coalesce(
+        string_agg(
+          realtime.quote_wal2json(format('%I.%I', schemaname, tablename)::regclass),
+          ','
+        ) filter (WHERE ppt.tablename IS NOT NULL),
+        ''
+      ) AS w2j_add_tables
+    FROM pg_publication pp
+    LEFT JOIN pg_publication_tables ppt ON pp.pubname = ppt.pubname
+    WHERE pp.pubname = publication
+    GROUP BY pp.pubname
+    LIMIT 1
+  ),
+  -- MATERIALIZED ensures the slot is read exactly once.
+  consumed AS MATERIALIZED (
+    SELECT x.*, pub.w2j_add_tables
+    FROM pub,
+         realtime.settled_changes(
+           slot_name, max_changes,
+           'include-pk', 'true',
+           'include-transaction', 'false',
+           'include-timestamp', 'true',
+           'include-type-oids', 'true',
+           'format-version', '2',
+           'actions', pub.w2j_actions,
+           'add-tables', pub.w2j_add_tables
+         ) x
+  ),
+  slot_count AS (
+    SELECT count(*)::bigint AS cnt
+    FROM consumed
+    WHERE consumed.w2j_add_tables <> ''
+  ),
+  rls_filtered AS (
+    SELECT xyz.wal, xyz.is_rls_enabled, xyz.subscription_ids, xyz.errors
+    FROM consumed,
+         realtime.apply_rls(
+           wal := consumed.data::jsonb,
+           max_record_bytes := max_record_bytes
+         ) xyz(wal, is_rls_enabled, subscription_ids, errors)
+    WHERE consumed.w2j_add_tables <> ''
+      AND xyz.subscription_ids[1] IS NOT NULL
+  )
+  SELECT rf.wal, rf.is_rls_enabled, rf.subscription_ids, rf.errors, sc.cnt
+  FROM rls_filtered rf, slot_count sc
+
+  UNION ALL
+
+  SELECT null, null, null, null, sc.cnt
+  FROM slot_count sc
+  WHERE NOT EXISTS (SELECT 1 FROM rls_filtered)
+$$;
+
+
+pg_restore: creating FUNCTION "realtime.quote_wal2json(regclass)"
+pg_restore: creating FUNCTION "realtime.send(jsonb, text, text, boolean)"
+pg_restore: creating FUNCTION "realtime.send_binary(bytea, text, text, boolean)"
+pg_restore: creating FUNCTION "realtime.settled_changes(name, integer, text[])"
+pg_restore: creating FUNCTION "realtime.subscription_check_filters()"
+pg_restore: creating FUNCTION "realtime.to_regrole(text)"
+pg_restore: creating FUNCTION "realtime.topic()"
+pg_restore: creating FUNCTION "realtime.wal2json_escape_identifier(text)"
+pg_restore: creating FUNCTION "storage.allow_any_operation(text[])"
+pg_restore: creating FUNCTION "storage.allow_only_operation(text)"
+pg_restore: creating FUNCTION "storage.can_insert_object(text, text, uuid, jsonb)"
+pg_restore: creating FUNCTION "storage.delete_lifecycle_objects(uuid[])"
+pg_restore: creating FUNCTION "storage.enforce_bucket_lifecycle_service_role()"
+pg_restore: creating FUNCTION "storage.enforce_bucket_name_length()"
+pg_restore: creating FUNCTION "storage.enforce_versioning_status_transition()"
+pg_restore: creating FUNCTION "storage.extension(text)"
+pg_restore: creating FUNCTION "storage.filename(text)"
+pg_restore: creating FUNCTION "storage.foldername(text)"
+pg_restore: creating FUNCTION "storage.get_common_prefix(text, text, text)"
+pg_restore: creating FUNCTION "storage.get_size_by_bucket(text, text)"
+pg_restore: creating FUNCTION "storage.list_multipart_uploads_with_delimiter(text, text, text, integer, text, text, text)"
+pg_restore: creating FUNCTION "storage.list_objects_with_delimiter(text, text, text, integer, text, text, text, text, text, timestamp with time zone, text)"
+pg_restore: creating FUNCTION "storage.operation()"
+pg_restore: creating FUNCTION "storage.protect_active_lifecycle_states()"
+pg_restore: creating FUNCTION "storage.protect_bucket_control_columns()"
+pg_restore: creating FUNCTION "storage.protect_delete()"
+pg_restore: creating FUNCTION "storage.reconcile_lifecycle_state(text, boolean)"
+pg_restore: creating FUNCTION "storage.search(text, text, integer, integer, integer, text, text, text, text, text)"
+pg_restore: creating FUNCTION "storage.search_by_timestamp(text, text, integer, integer, text, text, text, text, text, text, text)"
+pg_restore: creating FUNCTION "storage.search_v2(text, text, integer, integer, text, text, text, text, text, text, timestamp with time zone, text, boolean)"
+pg_restore: creating FUNCTION "storage.update_updated_at_column()"
+pg_restore: creating FUNCTION "storage.wake_lifecycle_state()"
+pg_restore: creating TABLE "auth.audit_log_entries"
+pg_restore: from TOC entry 355; 1259 16529 TABLE audit_log_entries supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.audit_log_entries (
+                     ^
+Command was: CREATE TABLE auth.audit_log_entries (
+    instance_id uuid,
+    id uuid NOT NULL,
+    payload json,
+    created_at timestamp with time zone,
+    ip_address character varying(64) DEFAULT ''::character varying NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE audit_log_entries"
+pg_restore: from TOC entry 4929; 0 0 COMMENT TABLE audit_log_entries supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.audit_log_entries" does not exist
+Command was: COMMENT ON TABLE auth.audit_log_entries IS 'Auth: Audit trail for user actions.';
+
+
+pg_restore: creating TABLE "auth.custom_oauth_providers"
+pg_restore: from TOC entry 374; 1259 17084 TABLE custom_oauth_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.custom_oauth_providers (
+                     ^
+Command was: CREATE TABLE auth.custom_oauth_providers (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    provider_type text NOT NULL,
+    identifier text NOT NULL,
+    name text NOT NULL,
+    client_id text NOT NULL,
+    client_secret text NOT NULL,
+    acceptable_client_ids text[] DEFAULT '{}'::text[] NOT NULL,
+    scopes text[] DEFAULT '{}'::text[] NOT NULL,
+    pkce_enabled boolean DEFAULT true NOT NULL,
+    attribute_mapping jsonb DEFAULT '{}'::jsonb NOT NULL,
+    authorization_params jsonb DEFAULT '{}'::jsonb NOT NULL,
+    enabled boolean DEFAULT true NOT NULL,
+    email_optional boolean DEFAULT false NOT NULL,
+    issuer text,
+    discovery_url text,
+    skip_nonce_check boolean DEFAULT false NOT NULL,
+    cached_discovery jsonb,
+    discovery_cached_at timestamp with time zone,
+    authorization_url text,
+    token_url text,
+    userinfo_url text,
+    jwks_uri text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    custom_claims_allowlist text[] DEFAULT '{}'::text[] NOT NULL,
+    client_auth_method text DEFAULT 'client_secret'::text NOT NULL,
+    client_assertion_audience text,
+    CONSTRAINT custom_oauth_providers_authorization_url_https CHECK (((authorization_url IS NULL) OR (authorization_url ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_authorization_url_length CHECK (((authorization_url IS NULL) OR (char_length(authorization_url) <= 2048))),
+    CONSTRAINT custom_oauth_providers_client_id_length CHECK (((char_length(client_id) >= 1) AND (char_length(client_id) <= 512))),
+    CONSTRAINT custom_oauth_providers_discovery_url_length CHECK (((discovery_url IS NULL) OR (char_length(discovery_url) <= 2048))),
+    CONSTRAINT custom_oauth_providers_identifier_format CHECK ((identifier ~ '^[a-z0-9][a-z0-9:-]{0,48}[a-z0-9]$'::text)),
+    CONSTRAINT custom_oauth_providers_issuer_length CHECK (((issuer IS NULL) OR ((char_length(issuer) >= 1) AND (char_length(issuer) <= 2048)))),
+    CONSTRAINT custom_oauth_providers_jwks_uri_https CHECK (((jwks_uri IS NULL) OR (jwks_uri ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_jwks_uri_length CHECK (((jwks_uri IS NULL) OR (char_length(jwks_uri) <= 2048))),
+    CONSTRAINT custom_oauth_providers_name_length CHECK (((char_length(name) >= 1) AND (char_length(name) <= 100))),
+    CONSTRAINT custom_oauth_providers_oauth2_requires_endpoints CHECK (((provider_type <> 'oauth2'::text) OR ((authorization_url IS NOT NULL) AND (token_url IS NOT NULL) AND (userinfo_url IS NOT NULL)))),
+    CONSTRAINT custom_oauth_providers_oidc_discovery_url_https CHECK (((provider_type <> 'oidc'::text) OR (discovery_url IS NULL) OR (discovery_url ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_oidc_issuer_https CHECK (((provider_type <> 'oidc'::text) OR (issuer IS NULL) OR (issuer ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_oidc_requires_issuer CHECK (((provider_type <> 'oidc'::text) OR (issuer IS NOT NULL))),
+    CONSTRAINT custom_oauth_providers_provider_type_check CHECK ((provider_type = ANY (ARRAY['oauth2'::text, 'oidc'::text]))),
+    CONSTRAINT custom_oauth_providers_token_url_https CHECK (((token_url IS NULL) OR (token_url ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_token_url_length CHECK (((token_url IS NULL) OR (char_length(token_url) <= 2048))),
+    CONSTRAINT custom_oauth_providers_userinfo_url_https CHECK (((userinfo_url IS NULL) OR (userinfo_url ~~ 'https://%'::text))),
+    CONSTRAINT custom_oauth_providers_userinfo_url_length CHECK (((userinfo_url IS NULL) OR (char_length(userinfo_url) <= 2048)))
+);
+
+
+pg_restore: creating TABLE "auth.flow_state"
+pg_restore: from TOC entry 368; 1259 16889 TABLE flow_state supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.flow_state (
+                     ^
+Command was: CREATE TABLE auth.flow_state (
+    id uuid NOT NULL,
+    user_id uuid,
+    auth_code text,
+    code_challenge_method auth.code_challenge_method,
+    code_challenge text,
+    provider_type text NOT NULL,
+    provider_access_token text,
+    provider_refresh_token text,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    authentication_method text NOT NULL,
+    auth_code_issued_at timestamp with time zone,
+    invite_token text,
+    referrer text,
+    oauth_client_state_id uuid,
+    linking_target_id uuid,
+    email_optional boolean DEFAULT false NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE flow_state"
+pg_restore: from TOC entry 4932; 0 0 COMMENT TABLE flow_state supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: COMMENT ON TABLE auth.flow_state IS 'Stores metadata for all OAuth/SSO login flows';
+
+
+pg_restore: creating TABLE "auth.identities"
+pg_restore: from TOC entry 359; 1259 16687 TABLE identities supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.identities (
+                     ^
+Command was: CREATE TABLE auth.identities (
+    provider_id text NOT NULL,
+    user_id uuid NOT NULL,
+    identity_data jsonb NOT NULL,
+    provider text NOT NULL,
+    last_sign_in_at timestamp with time zone,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    email text GENERATED ALWAYS AS (lower((identity_data ->> 'email'::text))) STORED,
+    id uuid DEFAULT gen_random_uuid() NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE identities"
+pg_restore: from TOC entry 4934; 0 0 COMMENT TABLE identities supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: COMMENT ON TABLE auth.identities IS 'Auth: Stores identities associated to a user.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN identities.email"
+pg_restore: from TOC entry 4935; 0 0 COMMENT COLUMN identities.email supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: COMMENT ON COLUMN auth.identities.email IS 'Auth: Email is a generated column that references the optional email property in the identity_data';
+
+
+pg_restore: creating TABLE "auth.instances"
+pg_restore: from TOC entry 354; 1259 16522 TABLE instances supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.instances (
+                     ^
+Command was: CREATE TABLE auth.instances (
+    id uuid NOT NULL,
+    uuid uuid,
+    raw_base_config text,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE instances"
+pg_restore: from TOC entry 4937; 0 0 COMMENT TABLE instances supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.instances" does not exist
+Command was: COMMENT ON TABLE auth.instances IS 'Auth: Manages users across multiple sites.';
+
+
+pg_restore: creating TABLE "auth.mfa_amr_claims"
+pg_restore: from TOC entry 363; 1259 16776 TABLE mfa_amr_claims supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_amr_claims (
+                     ^
+Command was: CREATE TABLE auth.mfa_amr_claims (
+    session_id uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    authentication_method text NOT NULL,
+    id uuid NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE mfa_amr_claims"
+pg_restore: from TOC entry 4939; 0 0 COMMENT TABLE mfa_amr_claims supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: COMMENT ON TABLE auth.mfa_amr_claims IS 'auth: stores authenticator method reference claims for multi factor authentication';
+
+
+pg_restore: creating TABLE "auth.mfa_challenges"
+pg_restore: from TOC entry 362; 1259 16764 TABLE mfa_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_challenges (
+                     ^
+Command was: CREATE TABLE auth.mfa_challenges (
+    id uuid NOT NULL,
+    factor_id uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    verified_at timestamp with time zone,
+    ip_address inet NOT NULL,
+    otp_code text,
+    web_authn_session_data jsonb
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE mfa_challenges"
+pg_restore: from TOC entry 4941; 0 0 COMMENT TABLE mfa_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: COMMENT ON TABLE auth.mfa_challenges IS 'auth: stores metadata about challenge requests made';
+
+
+pg_restore: creating TABLE "auth.mfa_factors"
+pg_restore: from TOC entry 361; 1259 16751 TABLE mfa_factors supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_factors (
+                     ^
+Command was: CREATE TABLE auth.mfa_factors (
+    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    friendly_name text,
+    factor_type auth.factor_type NOT NULL,
+    status auth.factor_status NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    secret text,
+    phone text,
+    last_challenged_at timestamp with time zone,
+    web_authn_credential jsonb,
+    web_authn_aaguid uuid,
+    last_webauthn_challenge_data jsonb
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE mfa_factors"
+pg_restore: from TOC entry 4943; 0 0 COMMENT TABLE mfa_factors supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: COMMENT ON TABLE auth.mfa_factors IS 'auth: stores metadata about factors';
+
+
+pg_restore: creating COMMENT "auth.COLUMN mfa_factors.last_webauthn_challenge_data"
+pg_restore: from TOC entry 4944; 0 0 COMMENT COLUMN mfa_factors.last_webauthn_challenge_data supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: COMMENT ON COLUMN auth.mfa_factors.last_webauthn_challenge_data IS 'Stores the latest WebAuthn challenge data including attestation/assertion for customer verification';
+
+
+pg_restore: creating TABLE "auth.mfa_recovery_code_sets"
+pg_restore: from TOC entry 394; 1259 18323 TABLE mfa_recovery_code_sets supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_recovery_code_sets (
+                     ^
+Command was: CREATE TABLE auth.mfa_recovery_code_sets (
+    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    mfa_factor_id uuid NOT NULL,
+    failed_verification_count integer DEFAULT 0 NOT NULL,
+    verification_locked_until timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT mfa_recovery_code_sets_failed_verification_count_check CHECK ((failed_verification_count >= 0))
+);
+
+
+pg_restore: creating TABLE "auth.mfa_recovery_codes"
+pg_restore: from TOC entry 395; 1259 18346 TABLE mfa_recovery_codes supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_recovery_codes (
+                     ^
+Command was: CREATE TABLE auth.mfa_recovery_codes (
+    id uuid NOT NULL,
+    mfa_recovery_code_set_id uuid NOT NULL,
+    code_hash text NOT NULL,
+    consumed_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+pg_restore: creating TABLE "auth.oauth_authorizations"
+pg_restore: from TOC entry 371; 1259 17001 TABLE oauth_authorizations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.oauth_authorizations (
+                     ^
+Command was: CREATE TABLE auth.oauth_authorizations (
+    id uuid NOT NULL,
+    authorization_id text NOT NULL,
+    client_id uuid NOT NULL,
+    user_id uuid,
+    redirect_uri text NOT NULL,
+    scope text NOT NULL,
+    state text,
+    resource text,
+    code_challenge text,
+    code_challenge_method auth.code_challenge_method,
+    response_type auth.oauth_response_type DEFAULT 'code'::auth.oauth_response_type NOT NULL,
+    status auth.oauth_authorization_status DEFAULT 'pending'::auth.oauth_authorization_status NOT NULL,
+    authorization_code text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    expires_at timestamp with time zone DEFAULT (now() + '00:03:00'::interval) NOT NULL,
+    approved_at timestamp with time zone,
+    nonce text,
+    CONSTRAINT oauth_authorizations_authorization_code_length CHECK ((char_length(authorization_code) <= 255)),
+    CONSTRAINT oauth_authorizations_code_challenge_length CHECK ((char_length(code_challenge) <= 128)),
+    CONSTRAINT oauth_authorizations_expires_at_future CHECK ((expires_at > created_at)),
+    CONSTRAINT oauth_authorizations_nonce_length CHECK ((char_length(nonce) <= 255)),
+    CONSTRAINT oauth_authorizations_redirect_uri_length CHECK ((char_length(redirect_uri) <= 2048)),
+    CONSTRAINT oauth_authorizations_resource_length CHECK ((char_length(resource) <= 2048)),
+    CONSTRAINT oauth_authorizations_scope_length CHECK ((char_length(scope) <= 4096)),
+    CONSTRAINT oauth_authorizations_state_length CHECK ((char_length(state) <= 4096))
+);
+
+
+pg_restore: creating TABLE "auth.oauth_client_states"
+pg_restore: from TOC entry 373; 1259 17074 TABLE oauth_client_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.oauth_client_states (
+                     ^
+Command was: CREATE TABLE auth.oauth_client_states (
+    id uuid NOT NULL,
+    provider_type text NOT NULL,
+    code_verifier text,
+    created_at timestamp with time zone NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE oauth_client_states"
+pg_restore: from TOC entry 4949; 0 0 COMMENT TABLE oauth_client_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_client_states" does not exist
+Command was: COMMENT ON TABLE auth.oauth_client_states IS 'Stores OAuth states for third-party provider authentication flows where Supabase acts as the OAuth client.';
+
+
+pg_restore: creating TABLE "auth.oauth_clients"
+pg_restore: from TOC entry 370; 1259 16971 TABLE oauth_clients supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.oauth_clients (
+                     ^
+Command was: CREATE TABLE auth.oauth_clients (
+    id uuid NOT NULL,
+    client_secret_hash text,
+    registration_type auth.oauth_registration_type NOT NULL,
+    redirect_uris text NOT NULL,
+    grant_types text NOT NULL,
+    client_name text,
+    client_uri text,
+    logo_uri text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    deleted_at timestamp with time zone,
+    client_type auth.oauth_client_type DEFAULT 'confidential'::auth.oauth_client_type NOT NULL,
+    token_endpoint_auth_method text NOT NULL,
+    CONSTRAINT oauth_clients_client_name_length CHECK ((char_length(client_name) <= 1024)),
+    CONSTRAINT oauth_clients_client_uri_length CHECK ((char_length(client_uri) <= 2048)),
+    CONSTRAINT oauth_clients_logo_uri_length CHECK ((char_length(logo_uri) <= 2048)),
+    CONSTRAINT oauth_clients_token_endpoint_auth_method_check CHECK ((token_endpoint_auth_method = ANY (ARRAY['client_secret_basic'::text, 'client_secret_post'::text, 'none'::text])))
+);
+
+
+pg_restore: creating TABLE "auth.oauth_consents"
+pg_restore: from TOC entry 372; 1259 17034 TABLE oauth_consents supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.oauth_consents (
+                     ^
+Command was: CREATE TABLE auth.oauth_consents (
+    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    scopes text NOT NULL,
+    granted_at timestamp with time zone DEFAULT now() NOT NULL,
+    revoked_at timestamp with time zone,
+    CONSTRAINT oauth_consents_revoked_after_granted CHECK (((revoked_at IS NULL) OR (revoked_at >= granted_at))),
+    CONSTRAINT oauth_consents_scopes_length CHECK ((char_length(scopes) <= 2048)),
+    CONSTRAINT oauth_consents_scopes_not_empty CHECK ((char_length(TRIM(BOTH FROM scopes)) > 0))
+);
+
+
+pg_restore: creating TABLE "auth.one_time_tokens"
+pg_restore: from TOC entry 369; 1259 16939 TABLE one_time_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.one_time_tokens (
+                     ^
+Command was: CREATE TABLE auth.one_time_tokens (
+    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    token_type auth.one_time_token_type NOT NULL,
+    token_hash text NOT NULL,
+    relates_to text NOT NULL,
+    created_at timestamp without time zone DEFAULT now() NOT NULL,
+    updated_at timestamp without time zone DEFAULT now() NOT NULL,
+    expires_at timestamp with time zone,
+    link_token_hash text,
+    CONSTRAINT one_time_tokens_token_hash_check CHECK ((char_length(token_hash) > 0))
+);
+
+
+pg_restore: creating TABLE "auth.refresh_tokens"
+pg_restore: from TOC entry 353; 1259 16511 TABLE refresh_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.refresh_tokens (
+                     ^
+Command was: CREATE TABLE auth.refresh_tokens (
+    instance_id uuid,
+    id bigint NOT NULL,
+    token character varying(255),
+    user_id character varying(255),
+    revoked boolean,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    parent character varying(255),
+    session_id uuid
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE refresh_tokens"
+pg_restore: from TOC entry 4954; 0 0 COMMENT TABLE refresh_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: COMMENT ON TABLE auth.refresh_tokens IS 'Auth: Store of tokens used to refresh JWT tokens once they expire.';
+
+
+pg_restore: creating SEQUENCE "auth.refresh_tokens_id_seq"
+pg_restore: from TOC entry 352; 1259 16510 SEQUENCE refresh_tokens_id_seq supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+Command was: CREATE SEQUENCE auth.refresh_tokens_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+pg_restore: creating SEQUENCE OWNED BY "auth.refresh_tokens_id_seq"
+pg_restore: from TOC entry 4956; 0 0 SEQUENCE OWNED BY refresh_tokens_id_seq supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens_id_seq" does not exist
+Command was: ALTER SEQUENCE auth.refresh_tokens_id_seq OWNED BY auth.refresh_tokens.id;
+
+
+pg_restore: creating TABLE "auth.saml_providers"
+pg_restore: from TOC entry 366; 1259 16818 TABLE saml_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.saml_providers (
+                     ^
+Command was: CREATE TABLE auth.saml_providers (
+    id uuid NOT NULL,
+    sso_provider_id uuid NOT NULL,
+    entity_id text NOT NULL,
+    metadata_xml text NOT NULL,
+    metadata_url text,
+    attribute_mapping jsonb,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    name_id_format text,
+    dedicated_scope boolean,
+    CONSTRAINT "entity_id not empty" CHECK ((char_length(entity_id) > 0)),
+    CONSTRAINT "metadata_url not empty" CHECK (((metadata_url = NULL::text) OR (char_length(metadata_url) > 0))),
+    CONSTRAINT "metadata_xml not empty" CHECK ((char_length(metadata_xml) > 0))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE saml_providers"
+pg_restore: from TOC entry 4958; 0 0 COMMENT TABLE saml_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: COMMENT ON TABLE auth.saml_providers IS 'Auth: Manages SAML Identity Provider connections.';
+
+
+pg_restore: creating TABLE "auth.saml_relay_states"
+pg_restore: from TOC entry 367; 1259 16836 TABLE saml_relay_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.saml_relay_states (
+                     ^
+Command was: CREATE TABLE auth.saml_relay_states (
+    id uuid NOT NULL,
+    sso_provider_id uuid NOT NULL,
+    request_id text NOT NULL,
+    for_email text,
+    redirect_to text,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    flow_state_id uuid,
+    CONSTRAINT "request_id not empty" CHECK ((char_length(request_id) > 0))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE saml_relay_states"
+pg_restore: from TOC entry 4960; 0 0 COMMENT TABLE saml_relay_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: COMMENT ON TABLE auth.saml_relay_states IS 'Auth: Contains SAML Relay State information for each Service Provider initiated login.';
+
+
+pg_restore: creating TABLE "auth.schema_migrations"
+pg_restore: from TOC entry 356; 1259 16537 TABLE schema_migrations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.schema_migrations (
+                     ^
+Command was: CREATE TABLE auth.schema_migrations (
+    version character varying(255) NOT NULL
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE schema_migrations"
+pg_restore: from TOC entry 4962; 0 0 COMMENT TABLE schema_migrations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.schema_migrations" does not exist
+Command was: COMMENT ON TABLE auth.schema_migrations IS 'Auth: Manages updates to the auth system.';
+
+
+pg_restore: creating TABLE "auth.scim_tokens"
+pg_restore: from TOC entry 393; 1259 18301 TABLE scim_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.scim_tokens (
+                     ^
+Command was: CREATE TABLE auth.scim_tokens (
+    id uuid NOT NULL,
+    sso_provider_id uuid NOT NULL,
+    token_hash text NOT NULL,
+    prefix text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    expires_at timestamp with time zone,
+    revoked_at timestamp with time zone,
+    last_used_at timestamp with time zone,
+    CONSTRAINT scim_tokens_expires_at_future CHECK (((expires_at IS NULL) OR (expires_at > created_at))),
+    CONSTRAINT scim_tokens_revoked_after_created CHECK (((revoked_at IS NULL) OR (revoked_at >= created_at))),
+    CONSTRAINT scim_tokens_token_hash_check CHECK ((token_hash ~ '^[0-9a-f]{64}$'::text))
+);
+
+
+pg_restore: creating TABLE "auth.scim_users"
+pg_restore: from TOC entry 392; 1259 18270 TABLE scim_users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.scim_users (
+                     ^
+Command was: CREATE TABLE auth.scim_users (
+    id uuid NOT NULL,
+    sso_provider_id uuid NOT NULL,
+    user_id uuid,
+    resource jsonb NOT NULL,
+    user_name text GENERATED ALWAYS AS (lower((resource ->> 'userName'::text))) STORED NOT NULL,
+    external_id text GENERATED ALWAYS AS ((resource ->> 'externalId'::text)) STORED,
+    active boolean GENERATED ALWAYS AS (COALESCE(((resource ->> 'active'::text))::boolean, true)) STORED NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    deleted_at timestamp with time zone
+);
+
+
+pg_restore: creating TABLE "auth.sessions"
+pg_restore: from TOC entry 360; 1259 16717 TABLE sessions supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sessions (
+                     ^
+Command was: CREATE TABLE auth.sessions (
+    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    factor_id uuid,
+    aal auth.aal_level,
+    not_after timestamp with time zone,
+    refreshed_at timestamp without time zone,
+    user_agent text,
+    ip inet,
+    tag text,
+    oauth_client_id uuid,
+    refresh_token_hmac_key text,
+    refresh_token_counter bigint,
+    scopes text,
+    CONSTRAINT sessions_scopes_length CHECK ((char_length(scopes) <= 4096))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE sessions"
+pg_restore: from TOC entry 4966; 0 0 COMMENT TABLE sessions supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: COMMENT ON TABLE auth.sessions IS 'Auth: Stores session data associated to a user.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN sessions.not_after"
+pg_restore: from TOC entry 4967; 0 0 COMMENT COLUMN sessions.not_after supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: COMMENT ON COLUMN auth.sessions.not_after IS 'Auth: Not after is a nullable column that contains a timestamp after which the session should be regarded as expired.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN sessions.refresh_token_hmac_key"
+pg_restore: from TOC entry 4968; 0 0 COMMENT COLUMN sessions.refresh_token_hmac_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: COMMENT ON COLUMN auth.sessions.refresh_token_hmac_key IS 'Holds a HMAC-SHA256 key used to sign refresh tokens for this session.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN sessions.refresh_token_counter"
+pg_restore: from TOC entry 4969; 0 0 COMMENT COLUMN sessions.refresh_token_counter supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: COMMENT ON COLUMN auth.sessions.refresh_token_counter IS 'Holds the ID (counter) of the last issued refresh token.';
+
+
+pg_restore: creating TABLE "auth.sso_domains"
+pg_restore: from TOC entry 365; 1259 16803 TABLE sso_domains supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sso_domains (
+                     ^
+Command was: CREATE TABLE auth.sso_domains (
+    id uuid NOT NULL,
+    sso_provider_id uuid NOT NULL,
+    domain text NOT NULL,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    CONSTRAINT "domain not empty" CHECK ((char_length(domain) > 0))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE sso_domains"
+pg_restore: from TOC entry 4971; 0 0 COMMENT TABLE sso_domains supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: COMMENT ON TABLE auth.sso_domains IS 'Auth: Manages SSO email address domain mapping to an SSO Identity Provider.';
+
+
+pg_restore: creating TABLE "auth.sso_providers"
+pg_restore: from TOC entry 364; 1259 16794 TABLE sso_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sso_providers (
+                     ^
+Command was: CREATE TABLE auth.sso_providers (
+    id uuid NOT NULL,
+    resource_id text,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    disabled boolean,
+    CONSTRAINT "resource_id not empty" CHECK (((resource_id = NULL::text) OR (char_length(resource_id) > 0)))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE sso_providers"
+pg_restore: from TOC entry 4973; 0 0 COMMENT TABLE sso_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: COMMENT ON TABLE auth.sso_providers IS 'Auth: Manages SSO identity provider information; see saml_providers for SAML.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN sso_providers.resource_id"
+pg_restore: from TOC entry 4974; 0 0 COMMENT COLUMN sso_providers.resource_id supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: COMMENT ON COLUMN auth.sso_providers.resource_id IS 'Auth: Uniquely identifies a SSO provider according to a user-chosen resource ID (case insensitive), useful in infrastructure as code.';
+
+
+pg_restore: creating TABLE "auth.users"
+pg_restore: from TOC entry 351; 1259 16499 TABLE users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.users (
+                     ^
+Command was: CREATE TABLE auth.users (
+    instance_id uuid,
+    id uuid NOT NULL,
+    aud character varying(255),
+    role character varying(255),
+    email character varying(255),
+    encrypted_password character varying(255),
+    email_confirmed_at timestamp with time zone,
+    invited_at timestamp with time zone,
+    confirmation_token character varying(255),
+    confirmation_sent_at timestamp with time zone,
+    recovery_token character varying(255),
+    recovery_sent_at timestamp with time zone,
+    email_change_token_new character varying(255),
+    email_change character varying(255),
+    email_change_sent_at timestamp with time zone,
+    last_sign_in_at timestamp with time zone,
+    raw_app_meta_data jsonb,
+    raw_user_meta_data jsonb,
+    is_super_admin boolean,
+    created_at timestamp with time zone,
+    updated_at timestamp with time zone,
+    phone text DEFAULT NULL::character varying,
+    phone_confirmed_at timestamp with time zone,
+    phone_change text DEFAULT ''::character varying,
+    phone_change_token character varying(255) DEFAULT ''::character varying,
+    phone_change_sent_at timestamp with time zone,
+    confirmed_at timestamp with time zone GENERATED ALWAYS AS (LEAST(email_confirmed_at, phone_confirmed_at)) STORED,
+    email_change_token_current character varying(255) DEFAULT ''::character varying,
+    email_change_confirm_status smallint DEFAULT 0,
+    banned_until timestamp with time zone,
+    reauthentication_token character varying(255) DEFAULT ''::character varying,
+    reauthentication_sent_at timestamp with time zone,
+    is_sso_user boolean DEFAULT false NOT NULL,
+    deleted_at timestamp with time zone,
+    is_anonymous boolean DEFAULT false NOT NULL,
+    CONSTRAINT users_email_change_confirm_status_check CHECK (((email_change_confirm_status >= 0) AND (email_change_confirm_status <= 2)))
+);
+
+
+pg_restore: creating COMMENT "auth.TABLE users"
+pg_restore: from TOC entry 4976; 0 0 COMMENT TABLE users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: COMMENT ON TABLE auth.users IS 'Auth: Stores user login data within a secure schema.';
+
+
+pg_restore: creating COMMENT "auth.COLUMN users.is_sso_user"
+pg_restore: from TOC entry 4977; 0 0 COMMENT COLUMN users.is_sso_user supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: COMMENT ON COLUMN auth.users.is_sso_user IS 'Auth: Set this column to true when the account comes from SSO. These accounts can have duplicate emails.';
+
+
+pg_restore: creating TABLE "auth.webauthn_challenges"
+pg_restore: from TOC entry 376; 1259 17149 TABLE webauthn_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.webauthn_challenges (
+                     ^
+Command was: CREATE TABLE auth.webauthn_challenges (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid,
+    challenge_type text NOT NULL,
+    session_data jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    expires_at timestamp with time zone NOT NULL,
+    CONSTRAINT webauthn_challenges_challenge_type_check CHECK ((challenge_type = ANY (ARRAY['signup'::text, 'registration'::text, 'authentication'::text])))
+);
+
+
+pg_restore: creating TABLE "auth.webauthn_credentials"
+pg_restore: from TOC entry 375; 1259 17126 TABLE webauthn_credentials supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.webauthn_credentials (
+                     ^
+Command was: CREATE TABLE auth.webauthn_credentials (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    credential_id bytea NOT NULL,
+    public_key bytea NOT NULL,
+    attestation_type text DEFAULT ''::text NOT NULL,
+    aaguid uuid,
+    sign_count bigint DEFAULT 0 NOT NULL,
+    transports jsonb DEFAULT '[]'::jsonb NOT NULL,
+    backup_eligible boolean DEFAULT false NOT NULL,
+    backed_up boolean DEFAULT false NOT NULL,
+    friendly_name text DEFAULT ''::text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    last_used_at timestamp with time zone
+);
+
+
+pg_restore: creating TABLE "public.Notification"
+pg_restore: creating TABLE "public._prisma_migrations"
+pg_restore: creating TABLE "public.armazens"
+pg_restore: creating TABLE "public.backup_config"
+pg_restore: creating TABLE "public.backups"
+pg_restore: creating TABLE "public.caixa"
+pg_restore: creating TABLE "public.categorias"
+pg_restore: creating TABLE "public.clients"
+pg_restore: creating TABLE "public.compras"
+pg_restore: creating TABLE "public.configuracoes"
+pg_restore: creating TABLE "public.dividas"
+pg_restore: creating TABLE "public.estoque"
+pg_restore: creating TABLE "public.fatura_items"
+pg_restore: creating TABLE "public.faturas"
+pg_restore: creating TABLE "public.formula_itens"
+pg_restore: creating TABLE "public.formulas"
+pg_restore: creating TABLE "public.fornecedores"
+pg_restore: creating TABLE "public.inventario_itens"
+pg_restore: creating TABLE "public.inventarios"
+pg_restore: creating TABLE "public.logs"
+pg_restore: creating TABLE "public.materias_primas"
+pg_restore: creating TABLE "public.movimentos_estoque"
+pg_restore: creating TABLE "public.perfil"
+pg_restore: creating TABLE "public.permissoes"
+pg_restore: creating TABLE "public.producao_materiais"
+pg_restore: creating TABLE "public.producoes"
+pg_restore: creating TABLE "public.products"
+pg_restore: creating TABLE "public.produtosExpirados"
+pg_restore: creating TABLE "public.series"
+pg_restore: creating TABLE "public.sessoes"
+pg_restore: creating TABLE "public.stock_armarzem"
+pg_restore: creating TABLE "public.system_config"
+pg_restore: creating TABLE "public.tentativas_login"
+pg_restore: creating TABLE "public.user_perfis"
+pg_restore: creating TABLE "public.users"
+pg_restore: creating TABLE "public.venda"
+pg_restore: creating TABLE "realtime.messages"
+pg_restore: creating TABLE "realtime.schema_migrations"
+pg_restore: creating TABLE "realtime.subscription"
+pg_restore: creating SEQUENCE "realtime.subscription_id_seq"
+pg_restore: creating TABLE "storage.bucket_lifecycle_states"
+pg_restore: creating TABLE "storage.buckets"
+pg_restore: creating COMMENT "storage.COLUMN buckets.owner"
+pg_restore: creating TABLE "storage.buckets_analytics"
+pg_restore: creating TABLE "storage.buckets_vectors"
+pg_restore: creating TABLE "storage.lifecycle_abandoned_artifacts"
+pg_restore: creating TABLE "storage.migrations"
+pg_restore: creating TABLE "storage.objects"
+pg_restore: creating COMMENT "storage.COLUMN objects.owner"
+pg_restore: creating TABLE "storage.s3_multipart_uploads"
+pg_restore: creating TABLE "storage.s3_multipart_uploads_parts"
+pg_restore: creating TABLE "storage.vector_indexes"
+pg_restore: creating DEFAULT "auth.refresh_tokens id"
+pg_restore: from TOC entry 3926; 2604 16514 DEFAULT refresh_tokens id supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.refresh_tokens ALTER COLUMN id SET DEFAULT nextval('auth.refresh_tokens_id_seq'::regclass);
+
+
+pg_restore: processing data for table "auth.audit_log_entries"
+pg_restore: from TOC entry 4741; 0 16529 TABLE DATA audit_log_entries supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.audit_log_entries" does not exist
+Command was: COPY auth.audit_log_entries (instance_id, id, payload, created_at, ip_address) FROM stdin;
+pg_restore: processing data for table "auth.custom_oauth_providers"
+pg_restore: from TOC entry 4758; 0 17084 TABLE DATA custom_oauth_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: COPY auth.custom_oauth_providers (id, provider_type, identifier, name, client_id, client_secret, acceptable_client_ids, scopes, pkce_enabled, attribute_mapping, authorization_params, enabled, email_optional, issuer, discovery_url, skip_nonce_check, cached_discovery, discovery_cached_at, authorization_url, token_url, userinfo_url, jwks_uri, created_at, updated_at, custom_claims_allowlist, client_auth_method, client_assertion_audience) FROM stdin;
+pg_restore: processing data for table "auth.flow_state"
+pg_restore: from TOC entry 4752; 0 16889 TABLE DATA flow_state supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: COPY auth.flow_state (id, user_id, auth_code, code_challenge_method, code_challenge, provider_type, provider_access_token, provider_refresh_token, created_at, updated_at, authentication_method, auth_code_issued_at, invite_token, referrer, oauth_client_state_id, linking_target_id, email_optional) FROM stdin;
+pg_restore: processing data for table "auth.identities"
+pg_restore: from TOC entry 4743; 0 16687 TABLE DATA identities supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: COPY auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at, id) FROM stdin;
+pg_restore: processing data for table "auth.instances"
+pg_restore: from TOC entry 4740; 0 16522 TABLE DATA instances supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.instances" does not exist
+Command was: COPY auth.instances (id, uuid, raw_base_config, created_at, updated_at) FROM stdin;
+pg_restore: processing data for table "auth.mfa_amr_claims"
+pg_restore: from TOC entry 4747; 0 16776 TABLE DATA mfa_amr_claims supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: COPY auth.mfa_amr_claims (session_id, created_at, updated_at, authentication_method, id) FROM stdin;
+pg_restore: processing data for table "auth.mfa_challenges"
+pg_restore: from TOC entry 4746; 0 16764 TABLE DATA mfa_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: COPY auth.mfa_challenges (id, factor_id, created_at, verified_at, ip_address, otp_code, web_authn_session_data) FROM stdin;
+pg_restore: processing data for table "auth.mfa_factors"
+pg_restore: from TOC entry 4745; 0 16751 TABLE DATA mfa_factors supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: COPY auth.mfa_factors (id, user_id, friendly_name, factor_type, status, created_at, updated_at, secret, phone, last_challenged_at, web_authn_credential, web_authn_aaguid, last_webauthn_challenge_data) FROM stdin;
+pg_restore: processing data for table "auth.mfa_recovery_code_sets"
+pg_restore: from TOC entry 4774; 0 18323 TABLE DATA mfa_recovery_code_sets supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: COPY auth.mfa_recovery_code_sets (id, user_id, mfa_factor_id, failed_verification_count, verification_locked_until, created_at, updated_at) FROM stdin;
+pg_restore: processing data for table "auth.mfa_recovery_codes"
+pg_restore: from TOC entry 4775; 0 18346 TABLE DATA mfa_recovery_codes supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_codes" does not exist
+Command was: COPY auth.mfa_recovery_codes (id, mfa_recovery_code_set_id, code_hash, consumed_at, created_at) FROM stdin;
+pg_restore: processing data for table "auth.oauth_authorizations"
+pg_restore: from TOC entry 4755; 0 17001 TABLE DATA oauth_authorizations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: COPY auth.oauth_authorizations (id, authorization_id, client_id, user_id, redirect_uri, scope, state, resource, code_challenge, code_challenge_method, response_type, status, authorization_code, created_at, expires_at, approved_at, nonce) FROM stdin;
+pg_restore: processing data for table "auth.oauth_client_states"
+pg_restore: from TOC entry 4757; 0 17074 TABLE DATA oauth_client_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_client_states" does not exist
+Command was: COPY auth.oauth_client_states (id, provider_type, code_verifier, created_at) FROM stdin;
+pg_restore: processing data for table "auth.oauth_clients"
+pg_restore: from TOC entry 4754; 0 16971 TABLE DATA oauth_clients supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_clients" does not exist
+Command was: COPY auth.oauth_clients (id, client_secret_hash, registration_type, redirect_uris, grant_types, client_name, client_uri, logo_uri, created_at, updated_at, deleted_at, client_type, token_endpoint_auth_method) FROM stdin;
+pg_restore: processing data for table "auth.oauth_consents"
+pg_restore: from TOC entry 4756; 0 17034 TABLE DATA oauth_consents supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: COPY auth.oauth_consents (id, user_id, client_id, scopes, granted_at, revoked_at) FROM stdin;
+pg_restore: processing data for table "auth.one_time_tokens"
+pg_restore: from TOC entry 4753; 0 16939 TABLE DATA one_time_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: COPY auth.one_time_tokens (id, user_id, token_type, token_hash, relates_to, created_at, updated_at, expires_at, link_token_hash) FROM stdin;
+pg_restore: processing data for table "auth.refresh_tokens"
+pg_restore: from TOC entry 4739; 0 16511 TABLE DATA refresh_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: COPY auth.refresh_tokens (instance_id, id, token, user_id, revoked, created_at, updated_at, parent, session_id) FROM stdin;
+pg_restore: processing data for table "auth.saml_providers"
+pg_restore: from TOC entry 4750; 0 16818 TABLE DATA saml_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: COPY auth.saml_providers (id, sso_provider_id, entity_id, metadata_xml, metadata_url, attribute_mapping, created_at, updated_at, name_id_format, dedicated_scope) FROM stdin;
+pg_restore: processing data for table "auth.saml_relay_states"
+pg_restore: from TOC entry 4751; 0 16836 TABLE DATA saml_relay_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: COPY auth.saml_relay_states (id, sso_provider_id, request_id, for_email, redirect_to, created_at, updated_at, flow_state_id) FROM stdin;
+pg_restore: processing data for table "auth.schema_migrations"
+pg_restore: from TOC entry 4742; 0 16537 TABLE DATA schema_migrations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.schema_migrations" does not exist
+Command was: COPY auth.schema_migrations (version) FROM stdin;
+pg_restore: processing data for table "auth.scim_tokens"
+pg_restore: from TOC entry 4773; 0 18301 TABLE DATA scim_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: COPY auth.scim_tokens (id, sso_provider_id, token_hash, prefix, created_at, expires_at, revoked_at, last_used_at) FROM stdin;
+pg_restore: processing data for table "auth.scim_users"
+pg_restore: from TOC entry 4772; 0 18270 TABLE DATA scim_users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: COPY auth.scim_users (id, sso_provider_id, user_id, resource, created_at, updated_at, deleted_at) FROM stdin;
+pg_restore: processing data for table "auth.sessions"
+pg_restore: from TOC entry 4744; 0 16717 TABLE DATA sessions supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: COPY auth.sessions (id, user_id, created_at, updated_at, factor_id, aal, not_after, refreshed_at, user_agent, ip, tag, oauth_client_id, refresh_token_hmac_key, refresh_token_counter, scopes) FROM stdin;
+pg_restore: processing data for table "auth.sso_domains"
+pg_restore: from TOC entry 4749; 0 16803 TABLE DATA sso_domains supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: COPY auth.sso_domains (id, sso_provider_id, domain, created_at, updated_at) FROM stdin;
+pg_restore: processing data for table "auth.sso_providers"
+pg_restore: from TOC entry 4748; 0 16794 TABLE DATA sso_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: COPY auth.sso_providers (id, resource_id, created_at, updated_at, disabled) FROM stdin;
+pg_restore: processing data for table "auth.users"
+pg_restore: from TOC entry 4737; 0 16499 TABLE DATA users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: COPY auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, invited_at, confirmation_token, confirmation_sent_at, recovery_token, recovery_sent_at, email_change_token_new, email_change, email_change_sent_at, last_sign_in_at, raw_app_meta_data, raw_user_meta_data, is_super_admin, created_at, updated_at, phone, phone_confirmed_at, phone_change, phone_change_token, phone_change_sent_at, email_change_token_current, email_change_confirm_status, banned_until, reauthentication_token, reauthentication_sent_at, is_sso_user, deleted_at, is_anonymous) FROM stdin;
+pg_restore: processing data for table "auth.webauthn_challenges"
+pg_restore: from TOC entry 4760; 0 17149 TABLE DATA webauthn_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_challenges" does not exist
+Command was: COPY auth.webauthn_challenges (id, user_id, challenge_type, session_data, created_at, expires_at) FROM stdin;
+pg_restore: processing data for table "auth.webauthn_credentials"
+pg_restore: from TOC entry 4759; 0 17126 TABLE DATA webauthn_credentials supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_credentials" does not exist
+Command was: COPY auth.webauthn_credentials (id, user_id, credential_id, public_key, attestation_type, aaguid, sign_count, transports, backup_eligible, backed_up, friendly_name, created_at, updated_at, last_used_at) FROM stdin;
+pg_restore: processing data for table "public.Notification"
+pg_restore: processing data for table "public._prisma_migrations"
+pg_restore: processing data for table "public.armazens"
+pg_restore: processing data for table "public.backup_config"
+pg_restore: processing data for table "public.backups"
+pg_restore: processing data for table "public.caixa"
+pg_restore: processing data for table "public.categorias"
+pg_restore: processing data for table "public.clients"
+pg_restore: processing data for table "public.compras"
+pg_restore: processing data for table "public.configuracoes"
+pg_restore: processing data for table "public.dividas"
+pg_restore: processing data for table "public.estoque"
+pg_restore: processing data for table "public.fatura_items"
+pg_restore: processing data for table "public.faturas"
+pg_restore: processing data for table "public.formula_itens"
+pg_restore: processing data for table "public.formulas"
+pg_restore: processing data for table "public.fornecedores"
+pg_restore: processing data for table "public.inventario_itens"
+pg_restore: processing data for table "public.inventarios"
+pg_restore: processing data for table "public.logs"
+pg_restore: processing data for table "public.materias_primas"
+pg_restore: processing data for table "public.movimentos_estoque"
+pg_restore: processing data for table "public.perfil"
+pg_restore: processing data for table "public.permissoes"
+pg_restore: processing data for table "public.producao_materiais"
+pg_restore: processing data for table "public.producoes"
+pg_restore: processing data for table "public.products"
+pg_restore: processing data for table "public.produtosExpirados"
+pg_restore: processing data for table "public.series"
+pg_restore: processing data for table "public.sessoes"
+pg_restore: processing data for table "public.stock_armarzem"
+pg_restore: processing data for table "public.system_config"
+pg_restore: processing data for table "public.tentativas_login"
+pg_restore: processing data for table "public.user_perfis"
+pg_restore: processing data for table "public.users"
+pg_restore: processing data for table "public.venda"
+pg_restore: processing data for table "realtime.schema_migrations"
+pg_restore: processing data for table "realtime.subscription"
+pg_restore: processing data for table "storage.bucket_lifecycle_states"
+pg_restore: processing data for table "storage.buckets"
+pg_restore: processing data for table "storage.buckets_analytics"
+pg_restore: processing data for table "storage.buckets_vectors"
+pg_restore: processing data for table "storage.lifecycle_abandoned_artifacts"
+pg_restore: processing data for table "storage.migrations"
+pg_restore: processing data for table "storage.objects"
+pg_restore: processing data for table "storage.s3_multipart_uploads"
+pg_restore: processing data for table "storage.s3_multipart_uploads_parts"
+pg_restore: processing data for table "storage.vector_indexes"
+pg_restore: processing data for table "vault.secrets"
+pg_restore: from TOC entry 3916; 0 16612 TABLE DATA secrets supabase_admin
+pg_restore: error: could not execute query: ERROR:  relation "vault.secrets" does not exist
+Command was: COPY vault.secrets (id, name, description, secret, key_id, nonce, created_at, updated_at) FROM stdin;
+pg_restore: executing SEQUENCE SET refresh_tokens_id_seq
+pg_restore: from TOC entry 4999; 0 0 SEQUENCE SET refresh_tokens_id_seq supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens_id_seq" does not exist
+LINE 1: SELECT pg_catalog.setval('auth.refresh_tokens_id_seq', 1, fa...
+                                 ^
+Command was: SELECT pg_catalog.setval('auth.refresh_tokens_id_seq', 1, false);
+
+
+pg_restore: executing SEQUENCE SET subscription_id_seq
+pg_restore: creating CONSTRAINT "auth.mfa_amr_claims amr_id_pk"
+pg_restore: from TOC entry 4232; 2606 16789 CONSTRAINT mfa_amr_claims amr_id_pk supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_amr_claims
+    ADD CONSTRAINT amr_id_pk PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.audit_log_entries audit_log_entries_pkey"
+pg_restore: from TOC entry 4201; 2606 16535 CONSTRAINT audit_log_entries audit_log_entries_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.audit_log_entries" does not exist
+Command was: ALTER TABLE ONLY auth.audit_log_entries
+    ADD CONSTRAINT audit_log_entries_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.custom_oauth_providers custom_oauth_providers_identifier_key"
+pg_restore: from TOC entry 4288; 2606 17121 CONSTRAINT custom_oauth_providers custom_oauth_providers_identifier_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: ALTER TABLE ONLY auth.custom_oauth_providers
+    ADD CONSTRAINT custom_oauth_providers_identifier_key UNIQUE (identifier);
+
+
+pg_restore: creating CONSTRAINT "auth.custom_oauth_providers custom_oauth_providers_pkey"
+pg_restore: from TOC entry 4290; 2606 17119 CONSTRAINT custom_oauth_providers custom_oauth_providers_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: ALTER TABLE ONLY auth.custom_oauth_providers
+    ADD CONSTRAINT custom_oauth_providers_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.flow_state flow_state_pkey"
+pg_restore: from TOC entry 4255; 2606 16895 CONSTRAINT flow_state flow_state_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: ALTER TABLE ONLY auth.flow_state
+    ADD CONSTRAINT flow_state_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.identities identities_pkey"
+pg_restore: from TOC entry 4210; 2606 16913 CONSTRAINT identities identities_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: ALTER TABLE ONLY auth.identities
+    ADD CONSTRAINT identities_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.identities identities_provider_id_provider_unique"
+pg_restore: from TOC entry 4212; 2606 16923 CONSTRAINT identities identities_provider_id_provider_unique supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: ALTER TABLE ONLY auth.identities
+    ADD CONSTRAINT identities_provider_id_provider_unique UNIQUE (provider_id, provider);
+
+
+pg_restore: creating CONSTRAINT "auth.instances instances_pkey"
+pg_restore: from TOC entry 4199; 2606 16528 CONSTRAINT instances instances_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.instances" does not exist
+Command was: ALTER TABLE ONLY auth.instances
+    ADD CONSTRAINT instances_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_amr_claims mfa_amr_claims_session_id_authentication_method_pkey"
+pg_restore: from TOC entry 4234; 2606 16782 CONSTRAINT mfa_amr_claims mfa_amr_claims_session_id_authentication_method_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_amr_claims
+    ADD CONSTRAINT mfa_amr_claims_session_id_authentication_method_pkey UNIQUE (session_id, authentication_method);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_challenges mfa_challenges_pkey"
+pg_restore: from TOC entry 4230; 2606 16770 CONSTRAINT mfa_challenges mfa_challenges_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_challenges
+    ADD CONSTRAINT mfa_challenges_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_factors mfa_factors_last_challenged_at_key"
+pg_restore: from TOC entry 4222; 2606 16963 CONSTRAINT mfa_factors mfa_factors_last_challenged_at_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_factors
+    ADD CONSTRAINT mfa_factors_last_challenged_at_key UNIQUE (last_challenged_at);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_factors mfa_factors_pkey"
+pg_restore: from TOC entry 4224; 2606 16757 CONSTRAINT mfa_factors mfa_factors_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_factors
+    ADD CONSTRAINT mfa_factors_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_recovery_code_sets mfa_recovery_code_sets_mfa_factor_id_key"
+pg_restore: from TOC entry 4359; 2606 18335 CONSTRAINT mfa_recovery_code_sets mfa_recovery_code_sets_mfa_factor_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_code_sets
+    ADD CONSTRAINT mfa_recovery_code_sets_mfa_factor_id_key UNIQUE (mfa_factor_id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_recovery_code_sets mfa_recovery_code_sets_pkey"
+pg_restore: from TOC entry 4361; 2606 18331 CONSTRAINT mfa_recovery_code_sets mfa_recovery_code_sets_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_code_sets
+    ADD CONSTRAINT mfa_recovery_code_sets_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_recovery_code_sets mfa_recovery_code_sets_user_id_key"
+pg_restore: from TOC entry 4363; 2606 18333 CONSTRAINT mfa_recovery_code_sets mfa_recovery_code_sets_user_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_code_sets
+    ADD CONSTRAINT mfa_recovery_code_sets_user_id_key UNIQUE (user_id);
+
+
+pg_restore: creating CONSTRAINT "auth.mfa_recovery_codes mfa_recovery_codes_pkey"
+pg_restore: from TOC entry 4365; 2606 18353 CONSTRAINT mfa_recovery_codes mfa_recovery_codes_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_codes" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_codes
+    ADD CONSTRAINT mfa_recovery_codes_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_authorizations oauth_authorizations_authorization_code_key"
+pg_restore: from TOC entry 4269; 2606 17022 CONSTRAINT oauth_authorizations oauth_authorizations_authorization_code_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_authorizations
+    ADD CONSTRAINT oauth_authorizations_authorization_code_key UNIQUE (authorization_code);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_authorizations oauth_authorizations_authorization_id_key"
+pg_restore: from TOC entry 4271; 2606 17020 CONSTRAINT oauth_authorizations oauth_authorizations_authorization_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_authorizations
+    ADD CONSTRAINT oauth_authorizations_authorization_id_key UNIQUE (authorization_id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_authorizations oauth_authorizations_pkey"
+pg_restore: from TOC entry 4273; 2606 17018 CONSTRAINT oauth_authorizations oauth_authorizations_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_authorizations
+    ADD CONSTRAINT oauth_authorizations_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_client_states oauth_client_states_pkey"
+pg_restore: from TOC entry 4283; 2606 17080 CONSTRAINT oauth_client_states oauth_client_states_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_client_states" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_client_states
+    ADD CONSTRAINT oauth_client_states_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_clients oauth_clients_pkey"
+pg_restore: from TOC entry 4266; 2606 16982 CONSTRAINT oauth_clients oauth_clients_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_clients" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_clients
+    ADD CONSTRAINT oauth_clients_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_consents oauth_consents_pkey"
+pg_restore: from TOC entry 4277; 2606 17044 CONSTRAINT oauth_consents oauth_consents_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_consents
+    ADD CONSTRAINT oauth_consents_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.oauth_consents oauth_consents_user_client_unique"
+pg_restore: from TOC entry 4279; 2606 17046 CONSTRAINT oauth_consents oauth_consents_user_client_unique supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_consents
+    ADD CONSTRAINT oauth_consents_user_client_unique UNIQUE (user_id, client_id);
+
+
+pg_restore: creating CONSTRAINT "auth.one_time_tokens one_time_tokens_pkey"
+pg_restore: from TOC entry 4260; 2606 16948 CONSTRAINT one_time_tokens one_time_tokens_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.one_time_tokens
+    ADD CONSTRAINT one_time_tokens_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.refresh_tokens refresh_tokens_pkey"
+pg_restore: from TOC entry 4193; 2606 16518 CONSTRAINT refresh_tokens refresh_tokens_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.refresh_tokens
+    ADD CONSTRAINT refresh_tokens_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.refresh_tokens refresh_tokens_token_unique"
+pg_restore: from TOC entry 4196; 2606 16700 CONSTRAINT refresh_tokens refresh_tokens_token_unique supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.refresh_tokens
+    ADD CONSTRAINT refresh_tokens_token_unique UNIQUE (token);
+
+
+pg_restore: creating CONSTRAINT "auth.saml_providers saml_providers_entity_id_key"
+pg_restore: from TOC entry 4244; 2606 16829 CONSTRAINT saml_providers saml_providers_entity_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: ALTER TABLE ONLY auth.saml_providers
+    ADD CONSTRAINT saml_providers_entity_id_key UNIQUE (entity_id);
+
+
+pg_restore: creating CONSTRAINT "auth.saml_providers saml_providers_pkey"
+pg_restore: from TOC entry 4246; 2606 16827 CONSTRAINT saml_providers saml_providers_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: ALTER TABLE ONLY auth.saml_providers
+    ADD CONSTRAINT saml_providers_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.saml_relay_states saml_relay_states_pkey"
+pg_restore: from TOC entry 4251; 2606 16843 CONSTRAINT saml_relay_states saml_relay_states_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: ALTER TABLE ONLY auth.saml_relay_states
+    ADD CONSTRAINT saml_relay_states_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.schema_migrations schema_migrations_pkey"
+pg_restore: from TOC entry 4204; 2606 16541 CONSTRAINT schema_migrations schema_migrations_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.schema_migrations" does not exist
+Command was: ALTER TABLE ONLY auth.schema_migrations
+    ADD CONSTRAINT schema_migrations_pkey PRIMARY KEY (version);
+
+
+pg_restore: creating CONSTRAINT "auth.scim_tokens scim_tokens_pkey"
+pg_restore: from TOC entry 4354; 2606 18311 CONSTRAINT scim_tokens scim_tokens_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.scim_tokens
+    ADD CONSTRAINT scim_tokens_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.scim_users scim_users_pkey"
+pg_restore: from TOC entry 4346; 2606 18281 CONSTRAINT scim_users scim_users_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: ALTER TABLE ONLY auth.scim_users
+    ADD CONSTRAINT scim_users_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.sessions sessions_pkey"
+pg_restore: from TOC entry 4217; 2606 16721 CONSTRAINT sessions sessions_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: ALTER TABLE ONLY auth.sessions
+    ADD CONSTRAINT sessions_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.sso_domains sso_domains_pkey"
+pg_restore: from TOC entry 4241; 2606 16810 CONSTRAINT sso_domains sso_domains_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: ALTER TABLE ONLY auth.sso_domains
+    ADD CONSTRAINT sso_domains_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.sso_providers sso_providers_pkey"
+pg_restore: from TOC entry 4236; 2606 16801 CONSTRAINT sso_providers sso_providers_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: ALTER TABLE ONLY auth.sso_providers
+    ADD CONSTRAINT sso_providers_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.users users_phone_key"
+pg_restore: from TOC entry 4186; 2606 16883 CONSTRAINT users users_phone_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: ALTER TABLE ONLY auth.users
+    ADD CONSTRAINT users_phone_key UNIQUE (phone);
+
+
+pg_restore: creating CONSTRAINT "auth.users users_pkey"
+pg_restore: from TOC entry 4188; 2606 16505 CONSTRAINT users users_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: ALTER TABLE ONLY auth.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.webauthn_challenges webauthn_challenges_pkey"
+pg_restore: from TOC entry 4298; 2606 17158 CONSTRAINT webauthn_challenges webauthn_challenges_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_challenges" does not exist
+Command was: ALTER TABLE ONLY auth.webauthn_challenges
+    ADD CONSTRAINT webauthn_challenges_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "auth.webauthn_credentials webauthn_credentials_pkey"
+pg_restore: from TOC entry 4294; 2606 17141 CONSTRAINT webauthn_credentials webauthn_credentials_pkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_credentials" does not exist
+Command was: ALTER TABLE ONLY auth.webauthn_credentials
+    ADD CONSTRAINT webauthn_credentials_pkey PRIMARY KEY (id);
+
+
+pg_restore: creating CONSTRAINT "public.Notification Notification_pkey"
+pg_restore: creating CONSTRAINT "public._prisma_migrations _prisma_migrations_pkey"
+pg_restore: creating CONSTRAINT "public.armazens armazens_pkey"
+pg_restore: creating CONSTRAINT "public.backup_config backup_config_pkey"
+pg_restore: creating CONSTRAINT "public.backups backups_pkey"
+pg_restore: creating CONSTRAINT "public.caixa caixa_pkey"
+pg_restore: creating CONSTRAINT "public.categorias categorias_pkey"
+pg_restore: creating CONSTRAINT "public.clients clients_pkey"
+pg_restore: creating CONSTRAINT "public.compras compras_pkey"
+pg_restore: creating CONSTRAINT "public.configuracoes configuracoes_chave_key"
+pg_restore: creating CONSTRAINT "public.configuracoes configuracoes_pkey"
+pg_restore: creating CONSTRAINT "public.dividas dividas_pkey"
+pg_restore: creating CONSTRAINT "public.estoque estoque_pkey"
+pg_restore: creating CONSTRAINT "public.fatura_items fatura_items_pkey"
+pg_restore: creating CONSTRAINT "public.faturas faturas_pkey"
+pg_restore: creating CONSTRAINT "public.formula_itens formula_itens_pkey"
+pg_restore: creating CONSTRAINT "public.formulas formulas_pkey"
+pg_restore: creating CONSTRAINT "public.fornecedores fornecedores_pkey"
+pg_restore: creating CONSTRAINT "public.inventario_itens inventario_itens_inventario_id_produto_id_key"
+pg_restore: creating CONSTRAINT "public.inventario_itens inventario_itens_pkey"
+pg_restore: creating CONSTRAINT "public.inventarios inventarios_numero_key"
+pg_restore: creating CONSTRAINT "public.inventarios inventarios_pkey"
+pg_restore: creating CONSTRAINT "public.logs logs_pkey"
+pg_restore: creating CONSTRAINT "public.materias_primas materias_primas_pkey"
+pg_restore: creating CONSTRAINT "public.movimentos_estoque movimentos_estoque_pkey"
+pg_restore: creating CONSTRAINT "public.perfil perfil_pkey"
+pg_restore: creating CONSTRAINT "public.permissoes permissoes_pkey"
+pg_restore: creating CONSTRAINT "public.producao_materiais producao_materiais_pkey"
+pg_restore: creating CONSTRAINT "public.producoes producoes_pkey"
+pg_restore: creating CONSTRAINT "public.products products_pkey"
+pg_restore: creating CONSTRAINT "public.produtosExpirados produtosExpirados_pkey"
+pg_restore: creating CONSTRAINT "public.series series_pkey"
+pg_restore: creating CONSTRAINT "public.series series_tipo_ano_mes_key"
+pg_restore: creating CONSTRAINT "public.sessoes sessoes_pkey"
+pg_restore: creating CONSTRAINT "public.stock_armarzem stock_armarzem_pkey"
+pg_restore: creating CONSTRAINT "public.system_config system_config_pkey"
+pg_restore: creating CONSTRAINT "public.tentativas_login tentativas_login_pkey"
+pg_restore: creating CONSTRAINT "public.user_perfis user_perfis_pkey"
+pg_restore: creating CONSTRAINT "public.users users_pkey"
+pg_restore: creating CONSTRAINT "public.venda venda_pkey"
+pg_restore: creating CHECK CONSTRAINT "realtime.messages messages_payload_exclusive"
+pg_restore: creating CONSTRAINT "realtime.messages messages_pkey"
+pg_restore: creating CONSTRAINT "realtime.subscription pk_subscription"
+pg_restore: creating CONSTRAINT "realtime.schema_migrations schema_migrations_pkey"
+pg_restore: creating CONSTRAINT "storage.bucket_lifecycle_states bucket_lifecycle_states_pkey"
+pg_restore: creating CONSTRAINT "storage.buckets_analytics buckets_analytics_pkey"
+pg_restore: creating CONSTRAINT "storage.buckets buckets_pkey"
+pg_restore: creating CONSTRAINT "storage.buckets_vectors buckets_vectors_pkey"
+pg_restore: creating CONSTRAINT "storage.lifecycle_abandoned_artifacts lifecycle_abandoned_artifacts_pkey"
+pg_restore: creating CONSTRAINT "storage.migrations migrations_name_key"
+pg_restore: creating CONSTRAINT "storage.migrations migrations_pkey"
+pg_restore: creating CONSTRAINT "storage.objects objects_pkey"
+pg_restore: creating CONSTRAINT "storage.s3_multipart_uploads_parts s3_multipart_uploads_parts_pkey"
+pg_restore: creating CONSTRAINT "storage.s3_multipart_uploads s3_multipart_uploads_pkey"
+pg_restore: creating CONSTRAINT "storage.vector_indexes vector_indexes_pkey"
+pg_restore: creating INDEX "auth.audit_logs_instance_id_idx"
+pg_restore: from TOC entry 4202; 1259 16536 INDEX audit_logs_instance_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.audit_log_entries" does not exist
+Command was: CREATE INDEX audit_logs_instance_id_idx ON auth.audit_log_entries USING btree (instance_id);
+
+
+pg_restore: creating INDEX "auth.confirmation_token_idx"
+pg_restore: from TOC entry 4172; 1259 16710 INDEX confirmation_token_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX confirmation_token_idx ON auth.users USING btree (confirmation_token) WHERE ((confirmation_token)::text !~ '^[0-9 ]*$'::text);
+
+
+pg_restore: creating INDEX "auth.custom_oauth_providers_created_at_idx"
+pg_restore: from TOC entry 4284; 1259 17125 INDEX custom_oauth_providers_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: CREATE INDEX custom_oauth_providers_created_at_idx ON auth.custom_oauth_providers USING btree (created_at);
+
+
+pg_restore: creating INDEX "auth.custom_oauth_providers_enabled_idx"
+pg_restore: from TOC entry 4285; 1259 17124 INDEX custom_oauth_providers_enabled_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: CREATE INDEX custom_oauth_providers_enabled_idx ON auth.custom_oauth_providers USING btree (enabled);
+
+
+pg_restore: creating INDEX "auth.custom_oauth_providers_identifier_idx"
+pg_restore: from TOC entry 4286; 1259 17122 INDEX custom_oauth_providers_identifier_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: CREATE INDEX custom_oauth_providers_identifier_idx ON auth.custom_oauth_providers USING btree (identifier);
+
+
+pg_restore: creating INDEX "auth.custom_oauth_providers_provider_type_idx"
+pg_restore: from TOC entry 4291; 1259 17123 INDEX custom_oauth_providers_provider_type_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.custom_oauth_providers" does not exist
+Command was: CREATE INDEX custom_oauth_providers_provider_type_idx ON auth.custom_oauth_providers USING btree (provider_type);
+
+
+pg_restore: creating INDEX "auth.email_change_token_current_idx"
+pg_restore: from TOC entry 4173; 1259 16712 INDEX email_change_token_current_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX email_change_token_current_idx ON auth.users USING btree (email_change_token_current) WHERE ((email_change_token_current)::text !~ '^[0-9 ]*$'::text);
+
+
+pg_restore: creating INDEX "auth.email_change_token_new_idx"
+pg_restore: from TOC entry 4174; 1259 16713 INDEX email_change_token_new_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX email_change_token_new_idx ON auth.users USING btree (email_change_token_new) WHERE ((email_change_token_new)::text !~ '^[0-9 ]*$'::text);
+
+
+pg_restore: creating INDEX "auth.factor_id_created_at_idx"
+pg_restore: from TOC entry 4220; 1259 16791 INDEX factor_id_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: CREATE INDEX factor_id_created_at_idx ON auth.mfa_factors USING btree (user_id, created_at);
+
+
+pg_restore: creating INDEX "auth.flow_state_created_at_idx"
+pg_restore: from TOC entry 4253; 1259 16899 INDEX flow_state_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: CREATE INDEX flow_state_created_at_idx ON auth.flow_state USING btree (created_at DESC);
+
+
+pg_restore: creating INDEX "auth.identities_email_idx"
+pg_restore: from TOC entry 4208; 1259 16879 INDEX identities_email_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: CREATE INDEX identities_email_idx ON auth.identities USING btree (email text_pattern_ops);
+
+
+pg_restore: creating COMMENT "auth.INDEX identities_email_idx"
+pg_restore: from TOC entry 5001; 0 0 COMMENT INDEX identities_email_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities_email_idx" does not exist
+Command was: COMMENT ON INDEX auth.identities_email_idx IS 'Auth: Ensures indexed queries on the email column';
+
+
+pg_restore: creating INDEX "auth.identities_user_id_idx"
+pg_restore: from TOC entry 4213; 1259 16707 INDEX identities_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: CREATE INDEX identities_user_id_idx ON auth.identities USING btree (user_id);
+
+
+pg_restore: creating INDEX "auth.idx_auth_code"
+pg_restore: from TOC entry 4256; 1259 16896 INDEX idx_auth_code supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: CREATE INDEX idx_auth_code ON auth.flow_state USING btree (auth_code);
+
+
+pg_restore: creating INDEX "auth.idx_oauth_client_states_created_at"
+pg_restore: from TOC entry 4281; 1259 17081 INDEX idx_oauth_client_states_created_at supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_client_states" does not exist
+Command was: CREATE INDEX idx_oauth_client_states_created_at ON auth.oauth_client_states USING btree (created_at);
+
+
+pg_restore: creating INDEX "auth.idx_user_id_auth_method"
+pg_restore: from TOC entry 4257; 1259 16897 INDEX idx_user_id_auth_method supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: CREATE INDEX idx_user_id_auth_method ON auth.flow_state USING btree (user_id, authentication_method);
+
+
+pg_restore: creating INDEX "auth.idx_users_created_at_desc"
+pg_restore: from TOC entry 4175; 1259 17168 INDEX idx_users_created_at_desc supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX idx_users_created_at_desc ON auth.users USING btree (created_at DESC);
+
+
+pg_restore: creating INDEX "auth.idx_users_email"
+pg_restore: from TOC entry 4176; 1259 17167 INDEX idx_users_email supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX idx_users_email ON auth.users USING btree (email);
+
+
+pg_restore: creating INDEX "auth.idx_users_last_sign_in_at_desc"
+pg_restore: from TOC entry 4177; 1259 17169 INDEX idx_users_last_sign_in_at_desc supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX idx_users_last_sign_in_at_desc ON auth.users USING btree (last_sign_in_at DESC);
+
+
+pg_restore: creating INDEX "auth.idx_users_name"
+pg_restore: from TOC entry 4178; 1259 17170 INDEX idx_users_name supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX idx_users_name ON auth.users USING btree (((raw_user_meta_data ->> 'name'::text))) WHERE ((raw_user_meta_data ->> 'name'::text) IS NOT NULL);
+
+
+pg_restore: creating INDEX "auth.mfa_challenge_created_at_idx"
+pg_restore: from TOC entry 4228; 1259 16902 INDEX mfa_challenge_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: CREATE INDEX mfa_challenge_created_at_idx ON auth.mfa_challenges USING btree (created_at DESC);
+
+
+pg_restore: creating INDEX "auth.mfa_factors_user_friendly_name_unique"
+pg_restore: from TOC entry 4225; 1259 16763 INDEX mfa_factors_user_friendly_name_unique supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: CREATE UNIQUE INDEX mfa_factors_user_friendly_name_unique ON auth.mfa_factors USING btree (friendly_name, user_id) WHERE (TRIM(BOTH FROM friendly_name) <> ''::text);
+
+
+pg_restore: creating INDEX "auth.mfa_factors_user_id_idx"
+pg_restore: from TOC entry 4226; 1259 16908 INDEX mfa_factors_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: CREATE INDEX mfa_factors_user_id_idx ON auth.mfa_factors USING btree (user_id);
+
+
+pg_restore: creating INDEX "auth.mfa_recovery_codes_set_id_idx"
+pg_restore: from TOC entry 4366; 1259 18359 INDEX mfa_recovery_codes_set_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_codes" does not exist
+Command was: CREATE INDEX mfa_recovery_codes_set_id_idx ON auth.mfa_recovery_codes USING btree (mfa_recovery_code_set_id);
+
+
+pg_restore: creating INDEX "auth.oauth_auth_pending_exp_idx"
+pg_restore: from TOC entry 4267; 1259 17033 INDEX oauth_auth_pending_exp_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: CREATE INDEX oauth_auth_pending_exp_idx ON auth.oauth_authorizations USING btree (expires_at) WHERE (status = 'pending'::auth.oauth_authorization_status);
+
+
+pg_restore: creating INDEX "auth.oauth_clients_deleted_at_idx"
+pg_restore: from TOC entry 4264; 1259 16986 INDEX oauth_clients_deleted_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_clients" does not exist
+Command was: CREATE INDEX oauth_clients_deleted_at_idx ON auth.oauth_clients USING btree (deleted_at);
+
+
+pg_restore: creating INDEX "auth.oauth_consents_active_client_idx"
+pg_restore: from TOC entry 4274; 1259 17059 INDEX oauth_consents_active_client_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: CREATE INDEX oauth_consents_active_client_idx ON auth.oauth_consents USING btree (client_id) WHERE (revoked_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.oauth_consents_active_user_client_idx"
+pg_restore: from TOC entry 4275; 1259 17057 INDEX oauth_consents_active_user_client_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: CREATE INDEX oauth_consents_active_user_client_idx ON auth.oauth_consents USING btree (user_id, client_id) WHERE (revoked_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.oauth_consents_user_order_idx"
+pg_restore: from TOC entry 4280; 1259 17058 INDEX oauth_consents_user_order_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: CREATE INDEX oauth_consents_user_order_idx ON auth.oauth_consents USING btree (user_id, granted_at DESC);
+
+
+pg_restore: creating INDEX "auth.one_time_tokens_link_token_hash_hash_idx"
+pg_restore: from TOC entry 4258; 1259 41844 INDEX one_time_tokens_link_token_hash_hash_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: CREATE INDEX one_time_tokens_link_token_hash_hash_idx ON auth.one_time_tokens USING hash (link_token_hash);
+
+
+pg_restore: creating INDEX "auth.one_time_tokens_relates_to_hash_idx"
+pg_restore: from TOC entry 4261; 1259 16955 INDEX one_time_tokens_relates_to_hash_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: CREATE INDEX one_time_tokens_relates_to_hash_idx ON auth.one_time_tokens USING hash (relates_to);
+
+
+pg_restore: creating INDEX "auth.one_time_tokens_token_hash_hash_idx"
+pg_restore: from TOC entry 4262; 1259 16954 INDEX one_time_tokens_token_hash_hash_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: CREATE INDEX one_time_tokens_token_hash_hash_idx ON auth.one_time_tokens USING hash (token_hash);
+
+
+pg_restore: creating INDEX "auth.one_time_tokens_user_id_token_type_key"
+pg_restore: from TOC entry 4263; 1259 16956 INDEX one_time_tokens_user_id_token_type_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: CREATE UNIQUE INDEX one_time_tokens_user_id_token_type_key ON auth.one_time_tokens USING btree (user_id, token_type);
+
+
+pg_restore: creating INDEX "auth.reauthentication_token_idx"
+pg_restore: from TOC entry 4179; 1259 16714 INDEX reauthentication_token_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX reauthentication_token_idx ON auth.users USING btree (reauthentication_token) WHERE ((reauthentication_token)::text !~ '^[0-9 ]*$'::text);
+
+
+pg_restore: creating INDEX "auth.recovery_token_idx"
+pg_restore: from TOC entry 4180; 1259 16711 INDEX recovery_token_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX recovery_token_idx ON auth.users USING btree (recovery_token) WHERE ((recovery_token)::text !~ '^[0-9 ]*$'::text);
+
+
+pg_restore: creating INDEX "auth.refresh_tokens_instance_id_idx"
+pg_restore: from TOC entry 4189; 1259 16519 INDEX refresh_tokens_instance_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: CREATE INDEX refresh_tokens_instance_id_idx ON auth.refresh_tokens USING btree (instance_id);
+
+
+pg_restore: creating INDEX "auth.refresh_tokens_instance_id_user_id_idx"
+pg_restore: from TOC entry 4190; 1259 16520 INDEX refresh_tokens_instance_id_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: CREATE INDEX refresh_tokens_instance_id_user_id_idx ON auth.refresh_tokens USING btree (instance_id, user_id);
+
+
+pg_restore: creating INDEX "auth.refresh_tokens_parent_idx"
+pg_restore: from TOC entry 4191; 1259 16706 INDEX refresh_tokens_parent_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: CREATE INDEX refresh_tokens_parent_idx ON auth.refresh_tokens USING btree (parent);
+
+
+pg_restore: creating INDEX "auth.refresh_tokens_session_id_revoked_idx"
+pg_restore: from TOC entry 4194; 1259 16793 INDEX refresh_tokens_session_id_revoked_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: CREATE INDEX refresh_tokens_session_id_revoked_idx ON auth.refresh_tokens USING btree (session_id, revoked);
+
+
+pg_restore: creating INDEX "auth.refresh_tokens_updated_at_idx"
+pg_restore: from TOC entry 4197; 1259 16898 INDEX refresh_tokens_updated_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: CREATE INDEX refresh_tokens_updated_at_idx ON auth.refresh_tokens USING btree (updated_at DESC);
+
+
+pg_restore: creating INDEX "auth.saml_providers_sso_provider_id_idx"
+pg_restore: from TOC entry 4247; 1259 16835 INDEX saml_providers_sso_provider_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: CREATE INDEX saml_providers_sso_provider_id_idx ON auth.saml_providers USING btree (sso_provider_id);
+
+
+pg_restore: creating INDEX "auth.saml_relay_states_created_at_idx"
+pg_restore: from TOC entry 4248; 1259 16900 INDEX saml_relay_states_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: CREATE INDEX saml_relay_states_created_at_idx ON auth.saml_relay_states USING btree (created_at DESC);
+
+
+pg_restore: creating INDEX "auth.saml_relay_states_for_email_idx"
+pg_restore: from TOC entry 4249; 1259 16850 INDEX saml_relay_states_for_email_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: CREATE INDEX saml_relay_states_for_email_idx ON auth.saml_relay_states USING btree (for_email);
+
+
+pg_restore: creating INDEX "auth.saml_relay_states_sso_provider_id_idx"
+pg_restore: from TOC entry 4252; 1259 16849 INDEX saml_relay_states_sso_provider_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: CREATE INDEX saml_relay_states_sso_provider_id_idx ON auth.saml_relay_states USING btree (sso_provider_id);
+
+
+pg_restore: creating INDEX "auth.scim_tokens_expires_at_idx"
+pg_restore: from TOC entry 4352; 1259 18319 INDEX scim_tokens_expires_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: CREATE INDEX scim_tokens_expires_at_idx ON auth.scim_tokens USING btree (expires_at);
+
+
+pg_restore: creating INDEX "auth.scim_tokens_revoked_at_idx"
+pg_restore: from TOC entry 4355; 1259 18320 INDEX scim_tokens_revoked_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: CREATE INDEX scim_tokens_revoked_at_idx ON auth.scim_tokens USING btree (revoked_at);
+
+
+pg_restore: creating INDEX "auth.scim_tokens_sso_provider_id_idx"
+pg_restore: from TOC entry 4356; 1259 18318 INDEX scim_tokens_sso_provider_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: CREATE INDEX scim_tokens_sso_provider_id_idx ON auth.scim_tokens USING btree (sso_provider_id);
+
+
+pg_restore: creating INDEX "auth.scim_tokens_token_hash_key"
+pg_restore: from TOC entry 4357; 1259 18317 INDEX scim_tokens_token_hash_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: CREATE UNIQUE INDEX scim_tokens_token_hash_key ON auth.scim_tokens USING btree (token_hash);
+
+
+pg_restore: creating INDEX "auth.scim_users_created_at_idx"
+pg_restore: from TOC entry 4341; 1259 18297 INDEX scim_users_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_created_at_idx ON auth.scim_users USING btree (sso_provider_id, created_at, id) WHERE (deleted_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.scim_users_deleted_at_idx"
+pg_restore: from TOC entry 4342; 1259 18300 INDEX scim_users_deleted_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_deleted_at_idx ON auth.scim_users USING btree (deleted_at);
+
+
+pg_restore: creating INDEX "auth.scim_users_external_id_key"
+pg_restore: from TOC entry 4343; 1259 18293 INDEX scim_users_external_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE UNIQUE INDEX scim_users_external_id_key ON auth.scim_users USING btree (sso_provider_id, external_id) WHERE ((external_id IS NOT NULL) AND (deleted_at IS NULL));
+
+
+pg_restore: creating INDEX "auth.scim_users_id_idx"
+pg_restore: from TOC entry 4344; 1259 18295 INDEX scim_users_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_id_idx ON auth.scim_users USING btree (sso_provider_id, id) WHERE (deleted_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.scim_users_sso_provider_id_idx"
+pg_restore: from TOC entry 4347; 1259 18299 INDEX scim_users_sso_provider_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_sso_provider_id_idx ON auth.scim_users USING btree (sso_provider_id);
+
+
+pg_restore: creating INDEX "auth.scim_users_updated_at_idx"
+pg_restore: from TOC entry 4348; 1259 18298 INDEX scim_users_updated_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_updated_at_idx ON auth.scim_users USING btree (sso_provider_id, updated_at, id) WHERE (deleted_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.scim_users_user_id_idx"
+pg_restore: from TOC entry 4349; 1259 18294 INDEX scim_users_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_user_id_idx ON auth.scim_users USING btree (user_id);
+
+
+pg_restore: creating INDEX "auth.scim_users_user_name_idx"
+pg_restore: from TOC entry 4350; 1259 18296 INDEX scim_users_user_name_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE INDEX scim_users_user_name_idx ON auth.scim_users USING btree (sso_provider_id, user_name COLLATE "C", id) WHERE (deleted_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.scim_users_user_name_key"
+pg_restore: from TOC entry 4351; 1259 18292 INDEX scim_users_user_name_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: CREATE UNIQUE INDEX scim_users_user_name_key ON auth.scim_users USING btree (sso_provider_id, user_name) WHERE (deleted_at IS NULL);
+
+
+pg_restore: creating INDEX "auth.sessions_not_after_idx"
+pg_restore: from TOC entry 4214; 1259 16901 INDEX sessions_not_after_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: CREATE INDEX sessions_not_after_idx ON auth.sessions USING btree (not_after DESC);
+
+
+pg_restore: creating INDEX "auth.sessions_oauth_client_id_idx"
+pg_restore: from TOC entry 4215; 1259 17071 INDEX sessions_oauth_client_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: CREATE INDEX sessions_oauth_client_id_idx ON auth.sessions USING btree (oauth_client_id);
+
+
+pg_restore: creating INDEX "auth.sessions_user_id_idx"
+pg_restore: from TOC entry 4218; 1259 16792 INDEX sessions_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: CREATE INDEX sessions_user_id_idx ON auth.sessions USING btree (user_id);
+
+
+pg_restore: creating INDEX "auth.sso_domains_domain_idx"
+pg_restore: from TOC entry 4239; 1259 16817 INDEX sso_domains_domain_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: CREATE UNIQUE INDEX sso_domains_domain_idx ON auth.sso_domains USING btree (lower(domain));
+
+
+pg_restore: creating INDEX "auth.sso_domains_sso_provider_id_idx"
+pg_restore: from TOC entry 4242; 1259 16816 INDEX sso_domains_sso_provider_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: CREATE INDEX sso_domains_sso_provider_id_idx ON auth.sso_domains USING btree (sso_provider_id);
+
+
+pg_restore: creating INDEX "auth.sso_providers_resource_id_idx"
+pg_restore: from TOC entry 4237; 1259 16802 INDEX sso_providers_resource_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: CREATE UNIQUE INDEX sso_providers_resource_id_idx ON auth.sso_providers USING btree (lower(resource_id));
+
+
+pg_restore: creating INDEX "auth.sso_providers_resource_id_pattern_idx"
+pg_restore: from TOC entry 4238; 1259 16964 INDEX sso_providers_resource_id_pattern_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: CREATE INDEX sso_providers_resource_id_pattern_idx ON auth.sso_providers USING btree (resource_id text_pattern_ops);
+
+
+pg_restore: creating INDEX "auth.unique_phone_factor_per_user"
+pg_restore: from TOC entry 4227; 1259 16961 INDEX unique_phone_factor_per_user supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: CREATE UNIQUE INDEX unique_phone_factor_per_user ON auth.mfa_factors USING btree (user_id, phone);
+
+
+pg_restore: creating INDEX "auth.user_id_created_at_idx"
+pg_restore: from TOC entry 4219; 1259 16790 INDEX user_id_created_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: CREATE INDEX user_id_created_at_idx ON auth.sessions USING btree (user_id, created_at);
+
+
+pg_restore: creating INDEX "auth.users_email_partial_key"
+pg_restore: from TOC entry 4181; 1259 16870 INDEX users_email_partial_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE UNIQUE INDEX users_email_partial_key ON auth.users USING btree (email) WHERE (is_sso_user = false);
+
+
+pg_restore: creating COMMENT "auth.INDEX users_email_partial_key"
+pg_restore: from TOC entry 5002; 0 0 COMMENT INDEX users_email_partial_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users_email_partial_key" does not exist
+Command was: COMMENT ON INDEX auth.users_email_partial_key IS 'Auth: A partial unique index that applies only when is_sso_user is false';
+
+
+pg_restore: creating INDEX "auth.users_instance_id_email_idx"
+pg_restore: from TOC entry 4182; 1259 16708 INDEX users_instance_id_email_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX users_instance_id_email_idx ON auth.users USING btree (instance_id, lower((email)::text));
+
+
+pg_restore: creating INDEX "auth.users_instance_id_idx"
+pg_restore: from TOC entry 4183; 1259 16509 INDEX users_instance_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX users_instance_id_idx ON auth.users USING btree (instance_id);
+
+
+pg_restore: creating INDEX "auth.users_is_anonymous_idx"
+pg_restore: from TOC entry 4184; 1259 16925 INDEX users_is_anonymous_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: CREATE INDEX users_is_anonymous_idx ON auth.users USING btree (is_anonymous);
+
+
+pg_restore: creating INDEX "auth.webauthn_challenges_expires_at_idx"
+pg_restore: from TOC entry 4296; 1259 17165 INDEX webauthn_challenges_expires_at_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_challenges" does not exist
+Command was: CREATE INDEX webauthn_challenges_expires_at_idx ON auth.webauthn_challenges USING btree (expires_at);
+
+
+pg_restore: creating INDEX "auth.webauthn_challenges_user_id_idx"
+pg_restore: from TOC entry 4299; 1259 17164 INDEX webauthn_challenges_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_challenges" does not exist
+Command was: CREATE INDEX webauthn_challenges_user_id_idx ON auth.webauthn_challenges USING btree (user_id);
+
+
+pg_restore: creating INDEX "auth.webauthn_credentials_credential_id_key"
+pg_restore: from TOC entry 4292; 1259 17147 INDEX webauthn_credentials_credential_id_key supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_credentials" does not exist
+Command was: CREATE UNIQUE INDEX webauthn_credentials_credential_id_key ON auth.webauthn_credentials USING btree (credential_id);
+
+
+pg_restore: creating INDEX "auth.webauthn_credentials_user_id_idx"
+pg_restore: from TOC entry 4295; 1259 17148 INDEX webauthn_credentials_user_id_idx supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_credentials" does not exist
+Command was: CREATE INDEX webauthn_credentials_user_id_idx ON auth.webauthn_credentials USING btree (user_id);
+
+
+pg_restore: creating INDEX "public.Dividas_client_id_fkey"
+pg_restore: creating INDEX "public.Dividas_product_id_fkey"
+pg_restore: creating INDEX "public.Users_email_key"
+pg_restore: creating INDEX "public.Users_phone_number_key"
+pg_restore: creating INDEX "public.caixa_operador_id_idx"
+pg_restore: creating INDEX "public.caixa_status_idx"
+pg_restore: creating INDEX "public.categorias_nome_key"
+pg_restore: creating INDEX "public.compras_fornecedor_idx"
+pg_restore: creating INDEX "public.configuracoes_categoria_idx"
+pg_restore: creating INDEX "public.estoque_categoria_id_idx"
+pg_restore: creating INDEX "public.faturas_caixa_id_idx"
+pg_restore: creating INDEX "public.faturas_dataEmissao_idx"
+pg_restore: creating INDEX "public.faturas_numero_key"
+pg_restore: creating INDEX "public.faturas_operadorId_idx"
+pg_restore: creating INDEX "public.formulas_nome_key"
+pg_restore: creating INDEX "public.fornecedores_email_key"
+pg_restore: creating INDEX "public.fornecedores_nif_key"
+pg_restore: creating INDEX "public.materias_primas_nome_key"
+pg_restore: creating INDEX "public.movimentos_estoque_produto_id_created_at_idx"
+pg_restore: creating INDEX "public.movimentos_estoque_tipo_created_at_idx"
+pg_restore: creating INDEX "public.perfil_nome_key"
+pg_restore: creating INDEX "public.permissoes_modulo_acao_recurso_key"
+pg_restore: creating INDEX "public.products_categoria_id_idx"
+pg_restore: creating INDEX "public.sessoes_token_idx"
+pg_restore: creating INDEX "public.sessoes_user_id_idx"
+pg_restore: creating INDEX "public.stock_armarzem_armazem_id_idx"
+pg_restore: creating INDEX "public.stock_armarzem_produto_id_idx"
+pg_restore: creating INDEX "public.system_config_key_key"
+pg_restore: creating INDEX "public.tentativas_login_created_at_idx"
+pg_restore: creating INDEX "public.tentativas_login_email_idx"
+pg_restore: creating INDEX "public.tentativas_login_ip_idx"
+pg_restore: creating INDEX "public.tentativas_login_user_id_idx"
+pg_restore: creating INDEX "public.user_perfis_perfil_id_idx"
+pg_restore: creating INDEX "public.user_perfis_user_id_perfil_id_key"
+pg_restore: creating INDEX "realtime.ix_realtime_subscription_entity"
+pg_restore: creating INDEX "realtime.messages_replay_index"
+pg_restore: creating INDEX "realtime.subscription_subscription_id_entity_filters_hash_key"
+pg_restore: creating INDEX "storage.bname"
+pg_restore: creating INDEX "storage.bucket_lifecycle_states_due_idx"
+pg_restore: creating INDEX "storage.buckets_analytics_unique_name_idx"
+pg_restore: creating INDEX "storage.idx_multipart_uploads_list"
+pg_restore: creating INDEX "storage.idx_multipart_uploads_parts_upload_part"
+pg_restore: creating INDEX "storage.idx_objects_bucket_id_name"
+pg_restore: creating INDEX "storage.idx_objects_bucket_id_name_lower"
+pg_restore: creating INDEX "storage.idx_objects_current_version"
+pg_restore: creating INDEX "storage.idx_objects_delete_markers"
+pg_restore: creating INDEX "storage.idx_objects_null_version"
+pg_restore: creating INDEX "storage.lifecycle_abandoned_artifacts_attempted_at_idx"
+pg_restore: creating INDEX "storage.name_prefix_search"
+pg_restore: creating INDEX "storage.objects_archived_due_idx"
+pg_restore: creating INDEX "storage.objects_archived_order_uq"
+pg_restore: creating INDEX "storage.objects_bucket_id_name_version_key"
+pg_restore: creating INDEX "storage.vector_indexes_name_bucket_id_idx"
+pg_restore: creating TRIGGER "realtime.subscription tr_check_filters"
+pg_restore: creating TRIGGER "storage.buckets enforce_bucket_name_length_trigger"
+pg_restore: creating TRIGGER "storage.buckets enforce_versioning_status_transition"
+pg_restore: creating TRIGGER "storage.buckets protect_active_lifecycle_states"
+pg_restore: creating TRIGGER "storage.buckets protect_bucket_control_insert"
+pg_restore: creating TRIGGER "storage.buckets protect_bucket_control_update"
+pg_restore: creating TRIGGER "storage.buckets protect_bucket_control_update_role"
+pg_restore: creating TRIGGER "storage.buckets protect_buckets_delete"
+pg_restore: creating TRIGGER "storage.objects protect_objects_delete"
+pg_restore: creating TRIGGER "storage.objects update_objects_updated_at"
+pg_restore: creating TRIGGER "storage.buckets wake_lifecycle_on_policy_write"
+pg_restore: creating TRIGGER "storage.buckets wake_lifecycle_on_versioning_enable"
+pg_restore: creating FK CONSTRAINT "auth.identities identities_user_id_fkey"
+pg_restore: from TOC entry 4488; 2606 16694 FK CONSTRAINT identities identities_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: ALTER TABLE ONLY auth.identities
+    ADD CONSTRAINT identities_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_amr_claims mfa_amr_claims_session_id_fkey"
+pg_restore: from TOC entry 4493; 2606 16783 FK CONSTRAINT mfa_amr_claims mfa_amr_claims_session_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_amr_claims
+    ADD CONSTRAINT mfa_amr_claims_session_id_fkey FOREIGN KEY (session_id) REFERENCES auth.sessions(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_challenges mfa_challenges_auth_factor_id_fkey"
+pg_restore: from TOC entry 4492; 2606 16771 FK CONSTRAINT mfa_challenges mfa_challenges_auth_factor_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_challenges
+    ADD CONSTRAINT mfa_challenges_auth_factor_id_fkey FOREIGN KEY (factor_id) REFERENCES auth.mfa_factors(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_factors mfa_factors_user_id_fkey"
+pg_restore: from TOC entry 4491; 2606 16758 FK CONSTRAINT mfa_factors mfa_factors_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_factors
+    ADD CONSTRAINT mfa_factors_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_recovery_code_sets mfa_recovery_code_sets_mfa_factor_id_fkey"
+pg_restore: from TOC entry 4513; 2606 18341 FK CONSTRAINT mfa_recovery_code_sets mfa_recovery_code_sets_mfa_factor_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_code_sets
+    ADD CONSTRAINT mfa_recovery_code_sets_mfa_factor_id_fkey FOREIGN KEY (mfa_factor_id) REFERENCES auth.mfa_factors(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_recovery_code_sets mfa_recovery_code_sets_user_id_fkey"
+pg_restore: from TOC entry 4514; 2606 18336 FK CONSTRAINT mfa_recovery_code_sets mfa_recovery_code_sets_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_code_sets" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_code_sets
+    ADD CONSTRAINT mfa_recovery_code_sets_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.mfa_recovery_codes mfa_recovery_codes_mfa_recovery_code_set_id_fkey"
+pg_restore: from TOC entry 4515; 2606 18354 FK CONSTRAINT mfa_recovery_codes mfa_recovery_codes_mfa_recovery_code_set_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_recovery_codes" does not exist
+Command was: ALTER TABLE ONLY auth.mfa_recovery_codes
+    ADD CONSTRAINT mfa_recovery_codes_mfa_recovery_code_set_id_fkey FOREIGN KEY (mfa_recovery_code_set_id) REFERENCES auth.mfa_recovery_code_sets(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.oauth_authorizations oauth_authorizations_client_id_fkey"
+pg_restore: from TOC entry 4499; 2606 17023 FK CONSTRAINT oauth_authorizations oauth_authorizations_client_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_authorizations
+    ADD CONSTRAINT oauth_authorizations_client_id_fkey FOREIGN KEY (client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.oauth_authorizations oauth_authorizations_user_id_fkey"
+pg_restore: from TOC entry 4500; 2606 17028 FK CONSTRAINT oauth_authorizations oauth_authorizations_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_authorizations" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_authorizations
+    ADD CONSTRAINT oauth_authorizations_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.oauth_consents oauth_consents_client_id_fkey"
+pg_restore: from TOC entry 4501; 2606 17052 FK CONSTRAINT oauth_consents oauth_consents_client_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_consents
+    ADD CONSTRAINT oauth_consents_client_id_fkey FOREIGN KEY (client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.oauth_consents oauth_consents_user_id_fkey"
+pg_restore: from TOC entry 4502; 2606 17047 FK CONSTRAINT oauth_consents oauth_consents_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.oauth_consents" does not exist
+Command was: ALTER TABLE ONLY auth.oauth_consents
+    ADD CONSTRAINT oauth_consents_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.one_time_tokens one_time_tokens_user_id_fkey"
+pg_restore: from TOC entry 4498; 2606 16949 FK CONSTRAINT one_time_tokens one_time_tokens_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.one_time_tokens
+    ADD CONSTRAINT one_time_tokens_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.refresh_tokens refresh_tokens_session_id_fkey"
+pg_restore: from TOC entry 4487; 2606 16727 FK CONSTRAINT refresh_tokens refresh_tokens_session_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.refresh_tokens
+    ADD CONSTRAINT refresh_tokens_session_id_fkey FOREIGN KEY (session_id) REFERENCES auth.sessions(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.saml_providers saml_providers_sso_provider_id_fkey"
+pg_restore: from TOC entry 4495; 2606 16830 FK CONSTRAINT saml_providers saml_providers_sso_provider_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: ALTER TABLE ONLY auth.saml_providers
+    ADD CONSTRAINT saml_providers_sso_provider_id_fkey FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.saml_relay_states saml_relay_states_flow_state_id_fkey"
+pg_restore: from TOC entry 4496; 2606 16903 FK CONSTRAINT saml_relay_states saml_relay_states_flow_state_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: ALTER TABLE ONLY auth.saml_relay_states
+    ADD CONSTRAINT saml_relay_states_flow_state_id_fkey FOREIGN KEY (flow_state_id) REFERENCES auth.flow_state(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.saml_relay_states saml_relay_states_sso_provider_id_fkey"
+pg_restore: from TOC entry 4497; 2606 16844 FK CONSTRAINT saml_relay_states saml_relay_states_sso_provider_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: ALTER TABLE ONLY auth.saml_relay_states
+    ADD CONSTRAINT saml_relay_states_sso_provider_id_fkey FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.scim_tokens scim_tokens_sso_provider_id_fkey"
+pg_restore: from TOC entry 4512; 2606 18312 FK CONSTRAINT scim_tokens scim_tokens_sso_provider_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_tokens" does not exist
+Command was: ALTER TABLE ONLY auth.scim_tokens
+    ADD CONSTRAINT scim_tokens_sso_provider_id_fkey FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.scim_users scim_users_sso_provider_id_fkey"
+pg_restore: from TOC entry 4510; 2606 18282 FK CONSTRAINT scim_users scim_users_sso_provider_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: ALTER TABLE ONLY auth.scim_users
+    ADD CONSTRAINT scim_users_sso_provider_id_fkey FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.scim_users scim_users_user_id_fkey"
+pg_restore: from TOC entry 4511; 2606 18287 FK CONSTRAINT scim_users scim_users_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.scim_users" does not exist
+Command was: ALTER TABLE ONLY auth.scim_users
+    ADD CONSTRAINT scim_users_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+
+
+pg_restore: creating FK CONSTRAINT "auth.sessions sessions_oauth_client_id_fkey"
+pg_restore: from TOC entry 4489; 2606 17066 FK CONSTRAINT sessions sessions_oauth_client_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: ALTER TABLE ONLY auth.sessions
+    ADD CONSTRAINT sessions_oauth_client_id_fkey FOREIGN KEY (oauth_client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.sessions sessions_user_id_fkey"
+pg_restore: from TOC entry 4490; 2606 16722 FK CONSTRAINT sessions sessions_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: ALTER TABLE ONLY auth.sessions
+    ADD CONSTRAINT sessions_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.sso_domains sso_domains_sso_provider_id_fkey"
+pg_restore: from TOC entry 4494; 2606 16811 FK CONSTRAINT sso_domains sso_domains_sso_provider_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: ALTER TABLE ONLY auth.sso_domains
+    ADD CONSTRAINT sso_domains_sso_provider_id_fkey FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.webauthn_challenges webauthn_challenges_user_id_fkey"
+pg_restore: from TOC entry 4504; 2606 17159 FK CONSTRAINT webauthn_challenges webauthn_challenges_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_challenges" does not exist
+Command was: ALTER TABLE ONLY auth.webauthn_challenges
+    ADD CONSTRAINT webauthn_challenges_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "auth.webauthn_credentials webauthn_credentials_user_id_fkey"
+pg_restore: from TOC entry 4503; 2606 17142 FK CONSTRAINT webauthn_credentials webauthn_credentials_user_id_fkey supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.webauthn_credentials" does not exist
+Command was: ALTER TABLE ONLY auth.webauthn_credentials
+    ADD CONSTRAINT webauthn_credentials_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+
+pg_restore: creating FK CONSTRAINT "public.Notification Notification_user_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.compras compras_fornecedor_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.dividas dividas_client_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.dividas dividas_product_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.estoque estoque_categoria_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.fatura_items fatura_items_faturaId_fkey"
+pg_restore: creating FK CONSTRAINT "public.faturas faturas_caixa_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.formula_itens formula_itens_formula_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.formula_itens formula_itens_materia_prima_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.formulas formulas_produto_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.inventario_itens inventario_itens_inventario_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.movimentos_estoque movimentos_estoque_produto_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.producao_materiais producao_materiais_materia_prima_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.producao_materiais producao_materiais_producao_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.producoes producoes_produto_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.producoes producoes_responsavel_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.products products_categoria_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.sessoes sessoes_user_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.stock_armarzem stock_armarzem_armazem_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.stock_armarzem stock_armarzem_produto_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.user_perfis user_perfis_perfil_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.user_perfis user_perfis_user_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.venda venda_armazem_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.venda venda_caixa_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.venda venda_cliente_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.venda venda_fatura_id_fkey"
+pg_restore: creating FK CONSTRAINT "public.venda venda_user_id_fkey"
+pg_restore: creating FK CONSTRAINT "storage.bucket_lifecycle_states bucket_lifecycle_states_bucket_id_fkey"
+pg_restore: creating FK CONSTRAINT "storage.objects objects_bucketId_fkey"
+pg_restore: creating FK CONSTRAINT "storage.s3_multipart_uploads s3_multipart_uploads_bucket_id_fkey"
+pg_restore: creating FK CONSTRAINT "storage.s3_multipart_uploads_parts s3_multipart_uploads_parts_bucket_id_fkey"
+pg_restore: creating FK CONSTRAINT "storage.s3_multipart_uploads_parts s3_multipart_uploads_parts_upload_id_fkey"
+pg_restore: creating FK CONSTRAINT "storage.vector_indexes vector_indexes_bucket_id_fkey"
+pg_restore: creating ROW SECURITY "auth.audit_log_entries"
+pg_restore: from TOC entry 4707; 0 16529 ROW SECURITY audit_log_entries supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.audit_log_entries" does not exist
+Command was: ALTER TABLE auth.audit_log_entries ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.flow_state"
+pg_restore: from TOC entry 4718; 0 16889 ROW SECURITY flow_state supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.flow_state" does not exist
+Command was: ALTER TABLE auth.flow_state ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.identities"
+pg_restore: from TOC entry 4709; 0 16687 ROW SECURITY identities supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.identities" does not exist
+Command was: ALTER TABLE auth.identities ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.instances"
+pg_restore: from TOC entry 4706; 0 16522 ROW SECURITY instances supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.instances" does not exist
+Command was: ALTER TABLE auth.instances ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.mfa_amr_claims"
+pg_restore: from TOC entry 4713; 0 16776 ROW SECURITY mfa_amr_claims supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_amr_claims" does not exist
+Command was: ALTER TABLE auth.mfa_amr_claims ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.mfa_challenges"
+pg_restore: from TOC entry 4712; 0 16764 ROW SECURITY mfa_challenges supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_challenges" does not exist
+Command was: ALTER TABLE auth.mfa_challenges ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.mfa_factors"
+pg_restore: from TOC entry 4711; 0 16751 ROW SECURITY mfa_factors supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.mfa_factors" does not exist
+Command was: ALTER TABLE auth.mfa_factors ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.one_time_tokens"
+pg_restore: from TOC entry 4719; 0 16939 ROW SECURITY one_time_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.one_time_tokens" does not exist
+Command was: ALTER TABLE auth.one_time_tokens ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.refresh_tokens"
+pg_restore: from TOC entry 4705; 0 16511 ROW SECURITY refresh_tokens supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.refresh_tokens" does not exist
+Command was: ALTER TABLE auth.refresh_tokens ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.saml_providers"
+pg_restore: from TOC entry 4716; 0 16818 ROW SECURITY saml_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_providers" does not exist
+Command was: ALTER TABLE auth.saml_providers ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.saml_relay_states"
+pg_restore: from TOC entry 4717; 0 16836 ROW SECURITY saml_relay_states supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.saml_relay_states" does not exist
+Command was: ALTER TABLE auth.saml_relay_states ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.schema_migrations"
+pg_restore: from TOC entry 4708; 0 16537 ROW SECURITY schema_migrations supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.schema_migrations" does not exist
+Command was: ALTER TABLE auth.schema_migrations ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.sessions"
+pg_restore: from TOC entry 4710; 0 16717 ROW SECURITY sessions supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sessions" does not exist
+Command was: ALTER TABLE auth.sessions ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.sso_domains"
+pg_restore: from TOC entry 4715; 0 16803 ROW SECURITY sso_domains supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_domains" does not exist
+Command was: ALTER TABLE auth.sso_domains ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.sso_providers"
+pg_restore: from TOC entry 4714; 0 16794 ROW SECURITY sso_providers supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.sso_providers" does not exist
+Command was: ALTER TABLE auth.sso_providers ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "auth.users"
+pg_restore: from TOC entry 4704; 0 16499 ROW SECURITY users supabase_auth_admin
+pg_restore: error: could not execute query: ERROR:  relation "auth.users" does not exist
+Command was: ALTER TABLE auth.users ENABLE ROW LEVEL SECURITY;
+
+pg_restore: creating ROW SECURITY "public.configuracoes"
+pg_restore: creating ROW SECURITY "public.inventario_itens"
+pg_restore: creating ROW SECURITY "public.inventarios"
+pg_restore: creating ROW SECURITY "public.movimentos_estoque"
+pg_restore: creating ROW SECURITY "public.series"
+pg_restore: creating ROW SECURITY "realtime.messages"
+pg_restore: creating ROW SECURITY "storage.bucket_lifecycle_states"
+pg_restore: creating ROW SECURITY "storage.buckets"
+pg_restore: creating ROW SECURITY "storage.buckets_analytics"
+pg_restore: creating ROW SECURITY "storage.buckets_vectors"
+pg_restore: creating ROW SECURITY "storage.lifecycle_abandoned_artifacts"
+pg_restore: creating ROW SECURITY "storage.migrations"
+pg_restore: creating ROW SECURITY "storage.objects"
+pg_restore: creating ROW SECURITY "storage.s3_multipart_uploads"
+pg_restore: creating ROW SECURITY "storage.s3_multipart_uploads_parts"
+pg_restore: creating ROW SECURITY "storage.vector_indexes"
+pg_restore: creating PUBLICATION "supabase_realtime"
+pg_restore: WARNING:  "wal_level" is insufficient to publish logical changes
+HINT:  Set "wal_level" to "logical" before creating subscriptions.
+pg_restore: creating EVENT TRIGGER "issue_graphql_placeholder"
+pg_restore: creating EVENT TRIGGER "issue_pg_cron_access"
+pg_restore: creating EVENT TRIGGER "issue_pg_graphql_access"
+pg_restore: creating EVENT TRIGGER "issue_pg_net_access"
+pg_restore: creating EVENT TRIGGER "pgrst_ddl_watch"
+pg_restore: creating EVENT TRIGGER "pgrst_drop_watch"
+pg_restore: warning: errors ignored on restore: 257
