@@ -96,6 +96,8 @@ import { CancelarFatura } from "./routes/Faturas/cancelar";
 import { EmitirFatura } from "./routes/Faturas/emitir";
 import { ChangePassword } from "./routes/Auth/change-password";
 import { ResendInvite } from "./routes/Auth/resend-invite";
+import { UpdateAvatar } from "./routes/Auth/update-avatar";
+import { GetUserInfo } from "./routes/User/info";
 
 
 const app = fastify;
@@ -155,6 +157,8 @@ async function start() {
   await app.register(ResetPassword);
   await app.register(ChangePassword);
   await app.register(ResendInvite);
+  await app.register(UpdateAvatar);
+  await app.register(GetUserInfo);
 
   //User
   await app.register(CreateUser);
