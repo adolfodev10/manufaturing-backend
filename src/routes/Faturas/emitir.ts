@@ -10,7 +10,7 @@ import {
   type AgtDocumento,
 } from "../../services/agt";
 
-// ---------- Helpers ----------
+// ---------- Schemas ----------
 
 const faturaItemSchema = z.object({
   codigo: z.string().optional(),
@@ -47,6 +47,8 @@ const emitirFaturaSchema = z.object({
 });
 
 type FaturaItemInput = z.infer<typeof faturaItemSchema>;
+
+// ---------- Helpers ----------
 
 function round2(n: number) {
   return Math.round(n * 100) / 100;
@@ -164,20 +166,23 @@ export const EmitirFatura = async (app: FastifyInstance) => {
           });
         }
 
-        // -------- Gerar número + enviar AGT + gravar --------
-        // Estratégia: 1 transação DB. Se AGT falhar, rollback.
-        // Mas o lock da série é incrementado mesmo em rollback?
-        // O Prisma revert o increment em rollback, então é seguro.
+        // -------- Ler config fiscal --------
+        const configFiscal = await prisma.configuracoes.findUnique({
+          where: { chave: "fiscal" },
+        });
+        const fiscal = (configFiscal?.valor as any) ?? {};
+        const agtSyncEnabled = fiscal.agt_sync_enabled === true;
+
+        // -------- Gerar número --------
         const emissao = new Date(dataEmissao);
         const ano = emissao.getFullYear();
         const mes = emissao.getMonth() + 1;
 
-        // 1) Reserva número numa transação curta
         const numero = await prisma.$transaction(async (tx) => {
           return await gerarNumeroFatura(tx, ano, mes);
         });
 
-        // 2) Monta payload AGT
+        // -------- Montar payload AGT --------
         const agtDoc: AgtDocumento = {
           nifEmitente: empresa.nif,
           nifAdquirente: cliente.nif || "999999999",
@@ -201,28 +206,53 @@ export const EmitirFatura = async (app: FastifyInstance) => {
           qrCodeData: "",
         };
 
-        // 3) Envia à AGT (fora da transação — pode demorar)
-        const agtRes = await enviarDocumentoAGT(agtDoc);
+        // -------- Tentar AGT (se habilitado) --------
+        let agtRes: {
+          success: boolean;
+          hashFiscal?: string;
+          codigoValidacao?: string;
+          message?: string;
+        } = {
+          success: false,
+          message: "AGT sync desligado nas configurações",
+        };
 
-        // 4) Se AGT falhou → devolve erro, não grava
-        if (!agtRes.success || !agtRes.hashFiscal) {
-          logger.error({
-            action: "Emitir Fatura - AGT recusou",
-            user,
-            user_id: userId,
-            details: `AGT: ${agtRes.message} | Número: ${numero}`,
-            ip,
-            resource: "faturas",
-          });
+        if (agtSyncEnabled) {
+          try {
+            agtRes = await enviarDocumentoAGT(agtDoc);
+          } catch (agtErr: any) {
+            logger.error({
+              action: "Emitir Fatura - Erro ao chamar AGT",
+              user,
+              user_id: userId,
+              details: agtErr?.message || "desconhecido",
+              ip,
+              resource: "faturas",
+            });
+            agtRes = { success: false, message: agtErr?.message || "Erro AGT" };
+          }
 
-          return res.status(502).send({
-            success: false,
-            message: `AGT recusou: ${agtRes.message}`,
-            numero, // devolve o número para o operador poder reportar
-          });
+          if (!agtRes.success) {
+            logger.error({
+              action: "Emitir Fatura - AGT recusou",
+              user,
+              user_id: userId,
+              details: `AGT: ${agtRes.message} | Número: ${numero}`,
+              ip,
+              resource: "faturas",
+            });
+            // ⚠️ NÃO retorna — grava a fatura com statusAGT: "ERRO"
+          }
         }
 
-        // 5) AGT OK → grava fatura numa transação
+        // -------- Definir statusAGT --------
+        const statusAGT: "ENVIADO" | "ERRO" | "PENDENTE" = agtSyncEnabled
+          ? agtRes.success
+            ? "ENVIADO"
+            : "ERRO"
+          : "PENDENTE";
+
+        // -------- Gravar fatura (SEMPRE) --------
         const fatura = await prisma.$transaction(async (tx) => {
           return tx.faturas.create({
             data: {
@@ -250,9 +280,9 @@ export const EmitirFatura = async (app: FastifyInstance) => {
               formaPagamento,
               observacoes,
               status: "EMITIDA",
-              statusAGT: "ENVIADO",
-              hashFiscal: agtRes.hashFiscal,
-              qrCodeData: "", // será gerado no frontend (visualização)
+              statusAGT,
+              hashFiscal: agtRes.hashFiscal || null,
+              qrCodeData: "",
               caixaId: caixaAberto.id,
               itens: {
                 create: calculado.itensCalculados.map((i) => ({
@@ -278,7 +308,7 @@ export const EmitirFatura = async (app: FastifyInstance) => {
           action: "Emitir Fatura",
           user,
           user_id: userId,
-          details: `Fatura ${fatura.numero} emitida. Total: ${calculado.totalPagar} AOA. Hash AGT: ${agtRes.hashFiscal.slice(0, 16)}...`,
+          details: `Fatura ${fatura.numero} emitida. Total: ${calculado.totalPagar} AOA. statusAGT: ${statusAGT}`,
           ip,
           resource: "faturas",
           resource_id: fatura.id_fatura,
@@ -288,8 +318,8 @@ export const EmitirFatura = async (app: FastifyInstance) => {
         return res.status(201).send({
           success: true,
           data: fatura,
-          hashFiscal: agtRes.hashFiscal,
-          codigoValidacao: agtRes.codigoValidacao,
+          hashFiscal: agtRes.hashFiscal || null,
+          codigoValidacao: agtRes.codigoValidacao || null,
         });
       } catch (error: any) {
         const duration = Date.now() - startTime;

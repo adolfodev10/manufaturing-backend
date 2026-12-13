@@ -1,6 +1,5 @@
 const AGT_CONFIG = {
-  baseURL:
-    process.env.AGT_BASE_URL || "https://sifphml.minfin.gov.ao",
+  baseURL: process.env.AGT_BASE_URL || "https://sifphml.minfin.gov.ao",
   endpoint: "/sigt/fe/v1/registarFactura",
   username: process.env.AGT_USERNAME || "",
   password: process.env.AGT_SENHA || "",
