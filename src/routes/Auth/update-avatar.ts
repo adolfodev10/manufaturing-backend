@@ -3,7 +3,7 @@ import { ZodTypeProvider } from "fastify-type-provider-zod";
 import z from "zod";
 import { prisma } from "../../lib/prismaclient";
 
-const MAX_BASE64_LENGTH = 400_000;
+const MAX_BASE64_LENGTH = 500_000; // 5MB
 
 export const UpdateAvatar = async (app: FastifyInstance) => {
   app.withTypeProvider<ZodTypeProvider>().patch(
@@ -13,7 +13,7 @@ export const UpdateAvatar = async (app: FastifyInstance) => {
         body: z.object({
           avatar: z
             .string()
-            .max(MAX_BASE64_LENGTH, "Imagem demasiado grande (máx. ~300KB)")
+            .max(MAX_BASE64_LENGTH, "Imagem demasiado grande (máx. 5MB)")
             .refine(
               (v) =>
                 v.startsWith("data:image/") ||
