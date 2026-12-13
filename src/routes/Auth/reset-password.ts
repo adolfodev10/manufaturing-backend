@@ -44,10 +44,10 @@ export const ResetPassword = async (app: FastifyInstance) => {
       }
 
       const hashedPassword = await bcrypt.hash(newPassword, 10);
-      
+
       await prisma.users.update({
         where: { id_user: user.id_user },
-        data: { senha: hashedPassword },
+        data: { senha: hashedPassword, password_expires_at: null },
       });
 
       await prisma.system_config.delete({
