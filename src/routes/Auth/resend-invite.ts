@@ -52,8 +52,7 @@ export const ResendInvite = async (app: FastifyInstance) => {
         where: { id_user: id },
         data: {
           senha: hashedPassword,
-          must_change_password: true,
-          password_expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+          must_change_password: false,
           user_status: "PENDENTE",
         },
       });

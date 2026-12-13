@@ -55,7 +55,6 @@ export const ChangePassword = async (app: FastifyInstance) => {
         where: { id_user: user.id_user },
         data: {
           senha: newHashed,
-          must_change_password: false,
           password_expires_at: null,
           user_status: "ACTIVO",
           updated_at: new Date(),
