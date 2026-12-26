@@ -1,3 +1,4 @@
+import "dotenv/config";
 import dns from "node:dns";
 import { fastify } from "./lib/fastify";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
@@ -98,6 +99,7 @@ import { ChangePassword } from "./routes/Auth/change-password";
 import { ResendInvite } from "./routes/Auth/resend-invite";
 import { UpdateAvatar } from "./routes/Auth/update-avatar";
 import { GetUserInfo } from "./routes/User/info";
+import { GetArmazens } from "./routes/Armazem";
 
 
 const app = fastify;
@@ -288,11 +290,15 @@ async function start() {
   await app.register(InventarioRoutes);
   await app.register(GetInventario);
 
+  await app.register(GetArmazens);
+
   // Email
   await app.register(SmsRoutes);
 
   await app.listen({ port, host: "0.0.0.0" });
   console.log(`Servidor rodando na porta : ${port}`);
+  console.log("DATABASE_URL:", !!process.env.DATABASE_URL);
+console.log("DIRECT_URL:", !!process.env.DIRECT_URL);
 }
 
 start().catch((err) => {
