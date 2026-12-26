@@ -10,6 +10,7 @@ const logger_1 = require("../../modules/services/logs/logger");
 const crypto_1 = require("crypto");
 const zod_1 = __importDefault(require("zod"));
 const CreateVenda = async (app) => {
+    console.log("Cheguei..... Pascoal Tondo")
     app.withTypeProvider().post('/venda/create', {
         schema: {
             body: create_venda_1.createVendaSchema,
